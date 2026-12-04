@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
-import { Sora } from "next/font/google";
+import localFont from "next/font/local";
 import { Logo } from "@/components/logo";
 import {
   PortailPageIntro,
@@ -15,10 +15,10 @@ import { isLocale, type Locale } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
 import "./portail-vx.css";
 
-const sora = Sora({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+const sora = localFont({
+  src: "../../fonts/sora-variable.woff2",
   display: "swap",
+  weight: "400 700",
 });
 
 export const metadata = pageMetadata(
