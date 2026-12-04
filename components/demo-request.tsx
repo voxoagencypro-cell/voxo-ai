@@ -238,13 +238,6 @@ export function DemoRequest({ locale }: DemoRequestProps) {
                   VOXO AI vous contactera pour organiser votre démonstration
                   personnalisée en direct.
                 </p>
-
-                <Link
-                  href={`/${locale}/portail?next=${encodeURIComponent(`/${locale}`)}`}
-                  className="mt-8 text-sm font-medium text-brand-300 underline-offset-4 transition hover:text-brand-200 hover:underline"
-                >
-                  Préparez votre démo en 2 minutes : répondez à 5 questions
-                </Link>
               </div>
             )}
           </div>
