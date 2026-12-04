@@ -99,6 +99,32 @@ export const sectorLandings: Record<string, SectorLandingConfig> = {
       "Campagne « mid-week » — mesure des réservations générées",
     ],
   },
+  "ia-coach-sportif-geneve": {
+    slug: "ia-coach-sportif-geneve",
+    metaTitle: "Système IA pour coachs sportifs à Genève | VOXO AI",
+    metaDescription:
+      "Prospects Instagram et WhatsApp, séances d'essai, rendez-vous, rappels et relances : un système IA pour les coachs sportifs à Genève.",
+    canonicalPath: "/fr/ia-coach-sportif-geneve",
+    openGraphLocale: "fr_CH",
+    badge: "Coachs sportifs · Genève",
+    heroTitle: "Remplissez votre agenda de coaching sans y passer vos soirées",
+    heroSubtitle: "Coach à domicile, en salle ou en ligne",
+    intro:
+      "Pendant que vous êtes en séance, les messages s'accumulent. VOXO AI répond à vos prospects, propose une séance d'essai, remplit votre agenda et relance ceux qui hésitent. Vous, vous vous concentrez sur l'entraînement.",
+    painTitle: "Pendant les séances, tout s'accumule",
+    painText:
+      "Des messages Instagram et WhatsApp restent sans réponse pendant vos séances, et le prospect s'inscrit ailleurs. Caler une séance d'essai ou un créneau demande des allers-retours interminables. Des séances sont annulées au dernier moment, et des clients ne renouvellent pas leur pack. Les devis et les paiements des packs de séances se suivent à la main.",
+    sectorSpecifics: [
+      "Acquisition : des campagnes Meta et Google autour de Genève, avec une page qui donne envie de réserver une séance d'essai.",
+      "Réponse automatique : un agent IA répond sur Instagram, WhatsApp et par e-mail, pose les bonnes questions (objectif, niveau, disponibilités) et propose un créneau.",
+      "Agenda et rappels : réservation en ligne, rappel automatique avant chaque séance et gestion des annulations.",
+      "Suivi : relance des prospects qui hésitent, proposition de renouvellement en fin de pack et suivi des paiements.",
+    ],
+    examples: [
+      "Un prospect écrit à 21 h sur Instagram : il reçoit une réponse immédiate, réserve sa séance d'essai pour jeudi et reçoit un rappel la veille.",
+      "Un client termine son pack de 10 séances : il reçoit automatiquement une proposition pour continuer.",
+    ],
+  },
   "ia-salon-coiffure-geneve": {
     slug: "ia-salon-coiffure-geneve",
     metaTitle: "Système IA salon de coiffure Genève | VOXO AI",

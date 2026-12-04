@@ -16,6 +16,7 @@ const genevaSectorLinks: { label: string; slug: string }[] = [
   { label: "Restaurants", slug: "ia-restaurant-geneve" },
   { label: "Salons de coiffure", slug: "ia-salon-coiffure-geneve" },
   { label: "Instituts de beauté", slug: "ia-institut-beaute-geneve" },
+  { label: "Coachs sportifs", slug: "ia-coach-sportif-geneve" },
 ];
 
 export function Footer({

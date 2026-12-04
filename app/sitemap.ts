@@ -31,6 +31,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/ia-restaurant-geneve",
     "/ia-salon-coiffure-geneve",
     "/ia-institut-beaute-geneve",
+    "/ia-coach-sportif-geneve",
   ];
 
   const localPages: MetadataRoute.Sitemap = localFrPages.map((route) => ({
