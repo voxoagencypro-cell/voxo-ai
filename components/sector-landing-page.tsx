@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import type { SectorLandingConfig } from "@/lib/sector-landings";
+import { pageMetadata } from "@/lib/seo";
 
 const pillars = [
   {
@@ -30,23 +31,12 @@ const pillars = [
   },
 ];
 
-export function buildSectorMetadata(
-  config: SectorLandingConfig,
-  siteBase = "https://www.voxo-ai.ch",
-): Metadata {
-  return {
-    title: config.metaTitle,
-    description: config.metaDescription,
-    alternates: { canonical: `${siteBase}${config.canonicalPath}` },
-    openGraph: {
-      title: config.metaTitle,
-      description: config.metaDescription,
-      url: `${siteBase}${config.canonicalPath}`,
-      siteName: "VOXO AI",
-      locale: config.openGraphLocale ?? "fr_CH",
-      type: "website",
-    },
-  };
+/** SEO sectoriel : toujours canonical /fr/…, title et description du config secteur. */
+export function buildSectorMetadata(config: SectorLandingConfig): Metadata {
+  const path =
+    config.canonicalPath.replace(/^\/fr/, "") ||
+    `/${config.slug}`.replace(/^\/+/, "/");
+  return pageMetadata(path, config.metaTitle, config.metaDescription);
 }
 
 export function SectorLandingPage({

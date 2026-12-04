@@ -1,6 +1,17 @@
 import { Logo } from "@/components/logo";
 import { VoxoContainer } from "@/components/voxo/container";
 import type { Locale } from "@/lib/i18n";
+import { getDictionary } from "@/lib/i18n";
+import { getSiteEmail, getSiteTelephone } from "@/lib/site-contact";
+
+const genevaSectorLinks: { label: string; slug: string }[] = [
+  { label: "Réceptionniste IA Genève", slug: "receptionniste-ia-geneve" },
+  { label: "Garages automobiles", slug: "ia-garage-automobile-geneve" },
+  { label: "Immobilier", slug: "ia-immobilier-geneve" },
+  { label: "Restaurants", slug: "ia-restaurant-geneve" },
+  { label: "Salons de coiffure", slug: "ia-salon-coiffure-geneve" },
+  { label: "Instituts de beauté", slug: "ia-institut-beaute-geneve" },
+];
 
 export function Footer({
   locale,
@@ -10,11 +21,15 @@ export function Footer({
   d: { text: string; legal: string; privacy: string } | Record<string, unknown>;
 }) {
   const copy = d as { text: string; legal: string; privacy: string };
+  const nav = getDictionary(locale).nav;
+  const email = getSiteEmail();
+  const telephone = getSiteTelephone();
+
   return (
     <footer className="border-t border-white/[0.07] bg-[#02050b]/80 py-14 backdrop-blur-sm">
       <VoxoContainer size="wide">
-        <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
-          <div>
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="sm:col-span-2 lg:col-span-1">
             <Logo locale={locale} placement="footer" />
             <p className="mt-4 max-w-sm text-sm leading-7 text-zinc-500">
               {copy.text}
@@ -27,18 +42,31 @@ export function Footer({
             </p>
             <div className="mt-4 flex flex-col gap-2.5 text-sm text-zinc-500">
               <a
-                href="mailto:voxo.agencypro@gmail.com"
+                href={`mailto:${email}`}
                 className="transition hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400/50"
               >
-                voxo.agencypro@gmail.com
+                {email}
               </a>
               <a
-                href="tel:+41795251381"
+                href={`tel:${telephone.replace(/\s+/g, "")}`}
                 className="transition hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400/50"
               >
-                +41 79 525 13 81
+                {telephone}
+              </a>
+              <a
+                href={`/${locale}/tarifs`}
+                className="transition hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400/50"
+              >
+                {nav.pricing}
               </a>
             </div>
+          </div>
+
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-wide text-zinc-400">
+              Secteurs à Genève
+            </p>
+            <GenevaSectorLinks locale={locale} />
           </div>
 
           <div>
@@ -85,5 +113,21 @@ export function Footer({
         </div>
       </VoxoContainer>
     </footer>
+  );
+}
+
+function GenevaSectorLinks({ locale }: { locale: Locale }) {
+  return (
+    <div className="mt-4 flex flex-col gap-2.5 text-sm text-zinc-500">
+      {genevaSectorLinks.map(({ label, slug }) => (
+        <a
+          key={slug}
+          href={`/${locale}/${slug}`}
+          className="transition hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400/50"
+        >
+          {label}
+        </a>
+      ))}
+    </div>
   );
 }

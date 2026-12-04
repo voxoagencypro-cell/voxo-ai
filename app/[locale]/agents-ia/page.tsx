@@ -1,6 +1,23 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ServicePage } from "@/components/service-page";
 import { isLocale } from "@/lib/i18n";
+import { pageMetadata } from "@/lib/seo";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  if (!isLocale(locale) || locale !== "fr") return {};
+  return pageMetadata(
+    "/agents-ia",
+    "Agents IA WhatsApp, appels et rendez-vous | VOXO AI",
+    "Un agent IA répond à vos messages et à vos appels, qualifie la demande, prend le rendez-vous et passe la main à votre équipe si besoin.",
+  );
+}
+
 export default async function AgentsIAPage({
   params,
 }: {

@@ -13,17 +13,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/tarifs",
     "/contact",
     "/receptionniste-ia",
+    "/politique-confidentialite",
+    "/mentions-legales",
   ];
 
-  const mainPages: MetadataRoute.Sitemap = ["fr", "de", "en"].flatMap(
-    (locale) =>
-      marketingRoutes.map((route) => ({
-        url: `${base}/${locale}${route}`,
-        lastModified: new Date(),
-        changeFrequency: "weekly" as const,
-        priority: route === "" ? 1 : route === "/demo" ? 0.95 : 0.85,
-      })),
-  );
+  const mainPages: MetadataRoute.Sitemap = marketingRoutes.map((route) => ({
+    url: `${base}/fr${route}`,
+    lastModified: new Date(),
+    changeFrequency: route === "" ? "weekly" : route === "/demo" ? "weekly" : route.includes("politique") || route.includes("mentions") ? "monthly" : "weekly",
+    priority: route === "" ? 1 : route === "/demo" ? 0.95 : route.includes("politique") || route.includes("mentions") ? 0.3 : 0.85,
+  }));
 
   const localFrPages = [
     "/receptionniste-ia-geneve",
@@ -41,16 +40,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.9,
   }));
 
-  // Pages légales (accessibles sans cookie portail)
-  const legalPages: MetadataRoute.Sitemap = ["fr", "de", "en"].flatMap(
-    (locale) =>
-      ["/politique-confidentialite", "/mentions-legales"].map((route) => ({
-        url: `${base}/${locale}${route}`,
-        lastModified: new Date(),
-        changeFrequency: "monthly" as const,
-        priority: 0.3,
-      })),
-  );
-
-  return [...mainPages, ...localPages, ...legalPages];
+  return [...mainPages, ...localPages];
 }

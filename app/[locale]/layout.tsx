@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { LocaleDocumentLang } from "@/components/locale-document-lang";
 import { LocaleShell } from "@/components/locale-shell";
 import { getDictionary, isLocale } from "@/lib/i18n";
 
@@ -18,19 +19,17 @@ export async function generateMetadata({
     return {};
   }
 
-  const canonical = `https://www.voxo-ai.ch/${locale}`;
-
-  return {
-    alternates: {
-      canonical,
-      languages: {
-        fr: "https://www.voxo-ai.ch/fr",
-        de: "https://www.voxo-ai.ch/de",
-        en: "https://www.voxo-ai.ch/en",
-        "x-default": "https://www.voxo-ai.ch/fr",
+  // Indexation : uniquement /fr — pas de robots noindex sur fr
+  if (locale === "en" || locale === "de") {
+    return {
+      robots: {
+        index: false,
+        follow: true,
       },
-    },
-  };
+    };
+  }
+
+  return {};
 }
 
 export default async function LocaleLayout({
@@ -49,8 +48,13 @@ export default async function LocaleLayout({
   const d = getDictionary(locale);
 
   return (
-    <LocaleShell locale={locale} nav={d.nav} footer={d.footer}>
-      {children}
-    </LocaleShell>
+    <>
+      {locale === "en" || locale === "de" ? (
+        <LocaleDocumentLang locale={locale} />
+      ) : null}
+      <LocaleShell locale={locale} nav={d.nav} footer={d.footer}>
+        {children}
+      </LocaleShell>
+    </>
   );
 }

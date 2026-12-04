@@ -1,6 +1,23 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { InnerPage } from "@/components/inner-page";
 import { isLocale } from "@/lib/i18n";
+import { getSiteEmail } from "@/lib/site-contact";
+import { pageMetadata } from "@/lib/seo";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  if (!isLocale(locale) || locale !== "fr") return {};
+  return pageMetadata(
+    "/politique-confidentialite",
+    "Politique de confidentialité | VOXO AI",
+    "Comment VOXO AI traite les données transmises via le site voxo-ai.ch.",
+  );
+}
 
 export default async function PolitiqueConfidentialitePage({
   params,
@@ -12,6 +29,8 @@ export default async function PolitiqueConfidentialitePage({
   if (!isLocale(locale)) {
     notFound();
   }
+
+  const email = getSiteEmail();
 
   return (
     <InnerPage
@@ -42,10 +61,10 @@ export default async function PolitiqueConfidentialitePage({
           services configurés pour VOXO AI (CRM, automatisations, webhooks).
           Contact :{" "}
           <a
-            href="mailto:voxo.agencypro@gmail.com"
+            href={`mailto:${email}`}
             className="text-brand-300 hover:text-white"
           >
-            voxo.agencypro@gmail.com
+            {email}
           </a>
           .
         </p>

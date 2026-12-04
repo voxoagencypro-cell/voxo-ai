@@ -6,6 +6,10 @@ import { isLocale } from "@/lib/i18n";
 
 export const metadata: Metadata = {
   title: "Parlons de votre entreprise",
+  robots: {
+    index: false,
+    follow: true,
+  },
 };
 
 export default async function PortailPage({

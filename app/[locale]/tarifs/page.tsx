@@ -1,8 +1,24 @@
+import type { Metadata } from "next";
 import { Check } from "lucide-react";
 import { notFound } from "next/navigation";
 import { InnerPage } from "@/components/inner-page";
 import { Button } from "@/components/ui/button";
 import { isLocale } from "@/lib/i18n";
+import { pageMetadata } from "@/lib/seo";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  if (!isLocale(locale) || locale !== "fr") return {};
+  return pageMetadata(
+    "/tarifs",
+    "Tarifs : un devis sur mesure pour votre système IA | VOXO AI",
+    "Consulting et cadrage, mise en place, accompagnement continu : comment nous construisons votre devis. Démo gratuite et sans engagement.",
+  );
+}
 
 const pillars = [
   {

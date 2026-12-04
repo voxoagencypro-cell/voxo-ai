@@ -18,13 +18,10 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
-  const config = {
-    ...nationalReceptionistLanding,
-    canonicalPath: isLocale(locale)
-      ? localeCanonical[locale]
-      : nationalReceptionistLanding.canonicalPath,
-  };
-  return buildSectorMetadata(config);
+  if (!isLocale(locale) || locale !== "fr") {
+    return {};
+  }
+  return buildSectorMetadata(nationalReceptionistLanding);
 }
 
 export default async function Page({

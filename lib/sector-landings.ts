@@ -15,7 +15,7 @@ export type SectorLandingConfig = {
 };
 
 const systemIntro =
-  "VOXO AI conçoit un système connecté : acquisition et publicité, réponses sur vos canaux de messagerie, agents vocaux pour les appels, prise de rendez-vous, CRM et relances — adapté à votre métier et aux intégrations réellement configurées.";
+  "VOXO AI conçoit un système connecté : acquisition et publicité, réponses sur vos canaux de messagerie, agents vocaux pour les appels, prise de rendez-vous, CRM et relances — adapté à votre métier.";
 
 export const sectorLandings: Record<string, SectorLandingConfig> = {
   "ia-garage-automobile-geneve": {
@@ -155,9 +155,9 @@ export const sectorLandings: Record<string, SectorLandingConfig> = {
   },
   "receptionniste-ia-geneve": {
     slug: "receptionniste-ia-geneve",
-    metaTitle: "Système IA entreprises Genève | Consulting & agents | VOXO AI",
+    metaTitle: "Réceptionniste IA à Genève : appels, messages, RDV | VOXO AI",
     metaDescription:
-      "VOXO AI accompagne les entreprises genevoises : acquisition, agents IA messagerie et appels, rendez-vous, CRM et relances.",
+      "À Genève, VOXO AI répond à vos appels et à vos messages, prend les rendez-vous et suit vos prospects, du premier contact au suivi.",
     canonicalPath: "/fr/receptionniste-ia-geneve",
     openGraphLocale: "fr_CH",
     badge: "Genève · PME & services",
@@ -184,9 +184,9 @@ export const sectorLandings: Record<string, SectorLandingConfig> = {
 
 export const nationalReceptionistLanding: SectorLandingConfig = {
   slug: "receptionniste-ia",
-  metaTitle: "Consulting & systèmes IA pour entreprises | VOXO AI Suisse",
+  metaTitle: "Réceptionniste IA pour entreprises en Suisse | VOXO AI",
   metaDescription:
-    "Acquisition, publicité, messagerie, appels, rendez-vous, CRM et relances — VOXO AI conçoit votre système IA sur mesure en Suisse.",
+    "Plus qu'un agent vocal : VOXO AI répond à vos appels et messages, prend les rendez-vous et relance vos prospects, dans un seul système.",
   canonicalPath: "/fr/receptionniste-ia",
   badge: "Consulting & systèmes IA · Suisse",
   heroTitle: "Du premier contact au suivi client, un seul système",

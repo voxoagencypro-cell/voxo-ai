@@ -24,9 +24,11 @@ const languageLabels: Record<Locale, string> = {
 export function Navbar({
   locale,
   nav,
+  showLanguageSwitcher = false,
 }: {
   locale: Locale;
   nav: Record<string, string>;
+  showLanguageSwitcher?: boolean;
 }) {
   const pathname = usePathname();
 
@@ -166,6 +168,7 @@ export function Navbar({
         {/* ACTIONS DESKTOP */}
         <div className="hidden items-center gap-3 lg:flex">
           {/* LANGUES */}
+          {showLanguageSwitcher ? (
           <div className="relative">
             <button
               type="button"
@@ -212,6 +215,7 @@ export function Navbar({
               </div>
             )}
           </div>
+          ) : null}
 
           {/* CONNEXION */}
           <a
@@ -285,7 +289,7 @@ export function Navbar({
             <span className="text-brand-400">→</span>
           </a>
 
-          {/* LANGUES MOBILE */}
+          {showLanguageSwitcher ? (
           <div className="mt-3 rounded-2xl border border-white/10 bg-white/[.025] p-3">
             <div className="mb-3 flex items-center gap-2 px-1 text-sm text-zinc-400">
               <Globe2 size={17} />
@@ -309,6 +313,7 @@ export function Navbar({
               ))}
             </div>
           </div>
+          ) : null}
 
           {/* CONNEXION MOBILE */}
           <a

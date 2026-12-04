@@ -1,7 +1,23 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ServicePage } from "@/components/service-page";
 import { isLocale } from "@/lib/i18n";
 import { MARKETING_PHOTOS } from "@/lib/marketing-images";
+import { pageMetadata } from "@/lib/seo";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  if (!isLocale(locale) || locale !== "fr") return {};
+  return pageMetadata(
+    "/consulting-ia",
+    "Consulting IA pour PME : par où commencer ? | VOXO AI",
+    "Nous analysons comment vous trouvez, traitez et suivez vos clients, puis nous vous proposons un plan concret, par étapes.",
+  );
+}
 
 export default async function ConsultingIAPage({
   params,

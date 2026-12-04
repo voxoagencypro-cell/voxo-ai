@@ -1,12 +1,28 @@
+import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import { notFound } from "next/navigation";
 import { ContactForm } from "@/components/contact-form";
 import { InnerPage } from "@/components/inner-page";
 import { isLocale } from "@/lib/i18n";
+import { pageMetadata } from "@/lib/seo";
 import {
   PROSPECT_PROFILE_COOKIE,
   verifyProspectProfileCookie,
 } from "@/lib/site-access";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  if (!isLocale(locale) || locale !== "fr") return {};
+  return pageMetadata(
+    "/contact",
+    "Contact | VOXO AI",
+    "Une question sur l'IA, l'automatisation ou la publicité pour votre entreprise ? Écrivez-nous ou appelez le +41 79 525 13 81.",
+  );
+}
 
 export default async function ContactPage({
   params,

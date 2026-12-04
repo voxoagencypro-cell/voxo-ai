@@ -1,5 +1,5 @@
 /**
- * Parcours portail 5 étapes — node scripts/e2e-portail.mjs
+ * Parcours portail 5 étapes + accès public sans gate — node scripts/e2e-portail.mjs
  */
 import { chromium, devices } from "playwright";
 
@@ -10,13 +10,35 @@ async function expectText(page, text) {
   await page.getByText(text).waitFor({ timeout: 10000 });
 }
 
+async function testPublicAccessWithoutCookie(page, label) {
+  const results = [];
+  await page.context().clearCookies();
+  await page.goto(`${BASE}/fr/agents-ia`, { waitUntil: "networkidle" });
+  results.push([
+    `${label}: /fr/agents-ia sans cookie (pas de redirection portail)`,
+    !page.url().includes("/portail") && page.url().includes("/fr/agents-ia"),
+  ]);
+  await expectText(page, "AGENTS IA");
+  results.push([`${label}: contenu agents-ia visible`, true]);
+  return results;
+}
+
 async function runFormFlow(page, label) {
   const results = [];
 
   await page.context().clearCookies();
-  await page.goto(`${BASE}/fr/consulting-ia`, { waitUntil: "networkidle" });
-  await page.waitForURL(/\/fr\/portail\?next=/);
-  results.push([`${label}: redirect commercial → portail`, true]);
+  results.push(
+    ...(await testPublicAccessWithoutCookie(page, `${label} (public)`)),
+  );
+
+  await page.goto(
+    `${BASE}/fr/portail?next=${encodeURIComponent("/fr/consulting-ia")}`,
+    { waitUntil: "networkidle" },
+  );
+  results.push([
+    `${label}: portail accessible directement`,
+    page.url().includes("/fr/portail"),
+  ]);
 
   await expectText(page, "Étape 1 sur 5");
   await page.getByLabel("Nom de l'entreprise").fill(`Test Co ${unique}`);
@@ -86,14 +108,14 @@ async function runFormFlow(page, label) {
 
   await page.reload({ waitUntil: "networkidle" });
   results.push([
-    `${label}: accès persiste après refresh`,
-    !page.url().includes("/portail"),
+    `${label}: accès persiste après refresh (cookie)`,
+    page.url().includes("/fr/consulting-ia"),
   ]);
 
   await page.goto(`${BASE}/fr`, { waitUntil: "networkidle" });
   results.push([
-    `${label}: accueil sans retour portail`,
-    !page.url().includes("/portail"),
+    `${label}: accueil accessible sans portail`,
+    !page.url().includes("/portail") && page.url().includes("/fr"),
   ]);
 
   const cookies = await page.context().cookies();

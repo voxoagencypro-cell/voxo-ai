@@ -36,7 +36,7 @@ export function LocaleShell({
   return (
     <>
       <AmbientBackground />
-      <Navbar locale={locale} nav={nav} />
+      <Navbar locale={locale} nav={nav} showLanguageSwitcher={false} />
       <div className="relative">{children}</div>
       <Footer locale={locale} d={footer} />
     </>
