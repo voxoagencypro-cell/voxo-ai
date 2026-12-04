@@ -1,5 +1,5 @@
 /**
- * Parcours portail 4 étapes + accès public sans gate — node scripts/e2e-portail.mjs
+ * Parcours portail 4 étapes + gate site — node scripts/e2e-portail.mjs
  */
 import { chromium, devices } from "playwright";
 
@@ -10,26 +10,32 @@ async function expectText(page, text) {
   await page.getByText(text).waitFor({ timeout: 10000 });
 }
 
-async function testPublicAccessWithoutCookie(page, label) {
-  const results = [];
+async function testGateRedirectsToPortail(page, label) {
   await page.context().clearCookies();
-  await page.goto(`${BASE}/fr/agents-ia`, { waitUntil: "networkidle" });
-  results.push([
-    `${label}: /fr/agents-ia sans cookie (pas de redirection portail)`,
-    !page.url().includes("/portail") && page.url().includes("/fr/agents-ia"),
-  ]);
-  await expectText(page, "AGENTS IA");
-  results.push([`${label}: contenu agents-ia visible`, true]);
-  return results;
+  const response = await page.goto(`${BASE}/fr/agents-ia`, {
+    waitUntil: "networkidle",
+  });
+  const redirected =
+    page.url().includes("/fr/portail") &&
+    page.url().includes("next=") &&
+    (response?.status() === 307 || response?.status() === 200);
+  return [
+    [
+      `${label}: une page sans cookie redirige vers /portail`,
+      redirected,
+    ],
+    [
+      `${label}: /fr/agents-ia sans cookie (pas de contenu marketing direct)`,
+      !page.url().includes("/fr/agents-ia") || page.url().includes("/portail"),
+    ],
+  ];
 }
 
 async function runFormFlow(page, label) {
   const results = [];
 
   await page.context().clearCookies();
-  results.push(
-    ...(await testPublicAccessWithoutCookie(page, `${label} (public)`)),
-  );
+  results.push(...(await testGateRedirectsToPortail(page, `${label} (gate)`)));
 
   await page.goto(
     `${BASE}/fr/portail?next=${encodeURIComponent("/fr/consulting-ia")}`,
@@ -115,7 +121,7 @@ async function runFormFlow(page, label) {
 
   await page.goto(`${BASE}/fr`, { waitUntil: "networkidle" });
   results.push([
-    `${label}: accueil accessible sans portail`,
+    `${label}: accueil accessible avec cookie portail`,
     !page.url().includes("/portail") && page.url().includes("/fr"),
   ]);
 

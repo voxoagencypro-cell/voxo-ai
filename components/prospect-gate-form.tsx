@@ -3,13 +3,9 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { Clock, Lock, Smile } from "lucide-react";
-import { Logo } from "@/components/logo";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { FieldError, Label } from "@/components/ui/label";
-import { VoxoContainer } from "@/components/voxo/container";
-import { WorkflowMockup } from "@/components/workflow-mockup";
 import type { Locale } from "@/lib/i18n";
 import { getSafeNextPath } from "@/lib/safe-next-path";
 import {
@@ -46,12 +42,6 @@ const employeeLabels: Record<EmployeeRange, string> = {
   "200+": "Plus de 200",
 };
 
-const VALUE_BULLETS = [
-  "Répond à vos messages et à vos appels, même quand vous êtes occupé",
-  "Remplit votre agenda et relance vos prospects",
-  "Suit vos devis et vos factures",
-] as const;
-
 function firstNameFromContactName(name: string): string {
   const trimmed = name.trim();
   if (!trimmed) return "";
@@ -83,25 +73,6 @@ const initialState: FormState = {
   optionalDetail: "",
   marketingConsent: false,
 };
-
-function PortalValueBullets({ className }: { className?: string }) {
-  return (
-    <ul className={className}>
-      {VALUE_BULLETS.map((text) => (
-        <li
-          key={text}
-          className="flex gap-2.5 text-sm leading-relaxed text-zinc-300"
-        >
-          <span
-            className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-400"
-            aria-hidden
-          />
-          {text}
-        </li>
-      ))}
-    </ul>
-  );
-}
 
 export function ProspectGateForm({ locale }: { locale: Locale }) {
   const searchParams = useSearchParams();
@@ -299,45 +270,8 @@ export function ProspectGateForm({ locale }: { locale: Locale }) {
     "h-12 flex-1 text-base sm:h-11 sm:text-sm min-h-[3rem] sm:min-h-0";
 
   return (
-    <main className="hero-noise relative min-h-screen bg-[#02050b] py-5 sm:py-8">
-      <VoxoContainer size="wide" className="relative">
-        <div ref={formTopRef}>
-          <div className="flex justify-center">
-            <Logo locale={locale} />
-          </div>
-
-          <h1 className="mx-auto mt-4 max-w-2xl text-center text-lg font-semibold tracking-tight sm:text-2xl">
-            Voyons ce que l&apos;IA peut faire pour votre entreprise
-          </h1>
-          <p className="mx-auto mt-2 max-w-xl text-center text-sm leading-relaxed text-zinc-400 sm:text-base">
-            4 étapes, moins d&apos;une minute. Ensuite, le site s&apos;ouvre et vous
-            découvrez comment VOXO AI peut vous aider.
-          </p>
-
-          <ul className="mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs text-zinc-400 sm:text-sm">
-            <li className="flex items-center gap-1.5">
-              <Clock size={14} className="shrink-0 text-brand-300" aria-hidden />
-              Moins d&apos;une minute
-            </li>
-            <li className="hidden text-zinc-600 sm:inline" aria-hidden>
-              ·
-            </li>
-            <li className="flex items-center gap-1.5">
-              <Lock size={14} className="shrink-0 text-brand-300" aria-hidden />
-              Réponses confidentielles
-            </li>
-            <li className="hidden text-zinc-600 sm:inline" aria-hidden>
-              ·
-            </li>
-            <li className="flex items-center gap-1.5">
-              <Smile size={14} className="shrink-0 text-brand-300" aria-hidden />
-              Sans engagement
-            </li>
-          </ul>
-
-          <div className="mt-8 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-start lg:gap-10 xl:gap-14">
-            <div className="lg:max-w-xl lg:justify-self-end lg:w-full">
-              {success ? (
+    <div ref={formTopRef}>
+      {success ? (
                 <div
                   className="rounded-2xl border border-brand-400/30 bg-brand-500/10 p-6 text-center sm:p-8"
                   role="status"
@@ -368,9 +302,9 @@ export function ProspectGateForm({ locale }: { locale: Locale }) {
                     </Button>
                   </div>
                 </div>
-              ) : (
-                <>
-                  <p className="text-center text-xs font-medium text-brand-300 lg:text-left">
+      ) : (
+        <>
+          <p className="text-center text-xs font-medium text-brand-300 lg:text-left">
                     Étape {step} sur {TOTAL_STEPS}
                   </p>
                   <div className="mt-2 h-1 overflow-hidden rounded-full bg-white/10">
@@ -696,34 +630,16 @@ export function ProspectGateForm({ locale }: { locale: Locale }) {
                     )}
                   </div>
 
-                  <p className="mt-4 text-center text-xs text-zinc-500 lg:text-left">
-                    <Link
-                      href={`/${locale}/mentions-legales`}
-                      className="underline underline-offset-2 hover:text-zinc-300"
-                    >
-                      Mentions légales
-                    </Link>
-                  </p>
-
-                  <div className="mt-8 lg:hidden">
-                    <PortalValueBullets className="space-y-3" />
-                  </div>
-                </>
-              )}
-            </div>
-
-            <aside className="mt-10 hidden lg:mt-2 lg:block">
-              <p className="text-lg font-semibold text-zinc-100">
-                Ce que VOXO AI fait pour vous
-              </p>
-              <PortalValueBullets className="mt-4 space-y-3" />
-              <div className="mt-6">
-                <WorkflowMockup />
-              </div>
-            </aside>
-          </div>
-        </div>
-      </VoxoContainer>
-    </main>
+          <p className="mt-4 text-center text-xs text-zinc-500 lg:text-left">
+            <Link
+              href={`/${locale}/mentions-legales`}
+              className="underline underline-offset-2 hover:text-zinc-300"
+            >
+              Mentions légales
+            </Link>
+          </p>
+        </>
+      )}
+    </div>
   );
 }
