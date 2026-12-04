@@ -2,7 +2,12 @@ import { Logo } from "@/components/logo";
 import { VoxoContainer } from "@/components/voxo/container";
 import type { Locale } from "@/lib/i18n";
 import { getDictionary } from "@/lib/i18n";
-import { getSiteEmail, getSiteTelephone } from "@/lib/site-contact";
+import { siteInfo } from "@/config/site-info";
+import {
+  getSiteEmail,
+  getSiteTelephone,
+  isSiteInfoFilled,
+} from "@/lib/site-contact";
 
 const genevaSectorLinks: { label: string; slug: string }[] = [
   { label: "Réceptionniste IA Genève", slug: "receptionniste-ia-geneve" },
@@ -34,6 +39,12 @@ export function Footer({
             <p className="mt-4 max-w-sm text-sm leading-7 text-zinc-500">
               {copy.text}
             </p>
+            {isSiteInfoFilled(siteInfo.ville) ? (
+              <p className="mt-3 text-sm text-zinc-500">
+                Basés à {siteInfo.ville.trim()} · Clients dans toute la Suisse
+                romande
+              </p>
+            ) : null}
           </div>
 
           <div>
@@ -96,6 +107,12 @@ export function Footer({
 
         <div className="mt-12 flex flex-col justify-between gap-4 border-t border-white/[0.07] pt-6 text-sm text-zinc-600 sm:flex-row sm:items-center">
           <div className="flex flex-wrap gap-5">
+            <a
+              href="/login"
+              className="hover:text-zinc-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400/50"
+            >
+              Espace client
+            </a>
             <a
               href={`/${locale}/mentions-legales`}
               className="hover:text-zinc-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400/50"

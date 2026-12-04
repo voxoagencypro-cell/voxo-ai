@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { siteInfo } from "@/config/site-info";
 import { InnerPage } from "@/components/inner-page";
 import { isLocale } from "@/lib/i18n";
-import { getSiteEmail } from "@/lib/site-contact";
+import { getSiteEmail, isSiteInfoFilled } from "@/lib/site-contact";
 import { pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata({
@@ -31,6 +32,19 @@ export default async function PolitiqueConfidentialitePage({
   }
 
   const email = getSiteEmail();
+  const adresseParts = [siteInfo.adresse, siteInfo.ville]
+    .filter((part) => isSiteInfoFilled(part))
+    .map((part) => part.trim());
+  const responsableLine = (() => {
+    const name = isSiteInfoFilled(siteInfo.raisonSociale)
+      ? siteInfo.raisonSociale.trim()
+      : "";
+    const addr = adresseParts.length > 0 ? adresseParts.join(", ") : "";
+    if (name && addr) return `${name}, ${addr}`;
+    if (name) return name;
+    if (addr) return addr;
+    return null;
+  })();
 
   return (
     <InnerPage
@@ -41,6 +55,13 @@ export default async function PolitiqueConfidentialitePage({
       text="Comment VOXO AI traite les données collectées via le site voxo-ai.ch."
     >
       <div className="prose prose-invert max-w-none space-y-6 text-zinc-400">
+        {responsableLine ? (
+          <p>
+            <strong className="text-white">Responsable du traitement :</strong>{" "}
+            {responsableLine}
+          </p>
+        ) : null}
+        {/* TODO: préciser les pays d'hébergement (Vercel, Supabase, outils) */}
         <p>
           VOXO AI (voxo-ai.ch) traite les données que vous transmettez via le
           formulaire d&apos;accès, les demandes de contact et de démonstration

@@ -41,26 +41,6 @@ export function PhotoWithCredit({
           priority={priority}
         />
       </div>
-      <figcaption className="mt-2 text-[11px] leading-4 text-zinc-500">
-        Photo{" "}
-        <a
-          href={photo.credit.profileUrl}
-          className="text-zinc-400 underline-offset-2 hover:text-brand-300 hover:underline"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          {photo.credit.photographer}
-        </a>{" "}
-        /{" "}
-        <a
-          href="https://unsplash.com/license"
-          className="text-zinc-400 underline-offset-2 hover:text-brand-300 hover:underline"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Unsplash
-        </a>
-      </figcaption>
     </figure>
   );
 }

@@ -3,7 +3,11 @@ import { notFound } from "next/navigation";
 import { siteInfo } from "@/config/site-info";
 import { InnerPage } from "@/components/inner-page";
 import { isLocale } from "@/lib/i18n";
-import { getSiteEmail, getSiteTelephone, isSiteInfoFilled } from "@/lib/site-contact";
+import {
+  getSiteEmail,
+  getSiteTelephone,
+  isSiteInfoFilled,
+} from "@/lib/site-contact";
 import { pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata({
@@ -20,6 +24,13 @@ export async function generateMetadata({
   );
 }
 
+function formatAdresse(): string | null {
+  const parts = [siteInfo.adresse, siteInfo.ville]
+    .filter((part) => isSiteInfoFilled(part))
+    .map((part) => part.trim());
+  return parts.length > 0 ? parts.join(", ") : null;
+}
+
 export default async function MentionsLegalesPage({
   params,
 }: {
@@ -33,9 +44,23 @@ export default async function MentionsLegalesPage({
 
   const email = getSiteEmail();
   const telephone = getSiteTelephone();
-  const editorLabel = isSiteInfoFilled(siteInfo.raisonSociale)
+  const adresse = formatAdresse();
+  const raisonSociale = isSiteInfoFilled(siteInfo.raisonSociale)
     ? siteInfo.raisonSociale.trim()
     : "VOXO AI";
+
+  const editorLine = (() => {
+    const name = isSiteInfoFilled(siteInfo.raisonSociale)
+      ? siteInfo.raisonSociale.trim()
+      : "";
+    const forme = isSiteInfoFilled(siteInfo.formeJuridique)
+      ? siteInfo.formeJuridique.trim()
+      : "";
+    if (name && forme) return `${name} (${forme})`;
+    if (name) return name;
+    if (forme) return forme;
+    return null;
+  })();
 
   return (
     <InnerPage
@@ -45,48 +70,73 @@ export default async function MentionsLegalesPage({
       title="Mentions légales"
       text="Informations légales relatives au site voxo-ai.ch."
     >
-      <div className="space-y-6 text-zinc-400">
-        <p>
-          <strong className="text-white">Éditeur :</strong> {editorLabel}
-          {isSiteInfoFilled(siteInfo.formeJuridique)
-            ? ` — ${siteInfo.formeJuridique.trim()}`
-            : " — site voxo-ai.ch"}
-        </p>
-        {isSiteInfoFilled(siteInfo.ide) ? (
+      <div className="space-y-8 text-sm leading-7 text-zinc-400">
+        <section className="space-y-3">
+          <h2 className="text-base font-semibold text-white">
+            Éditeur du site
+          </h2>
+          {editorLine ? <p>{editorLine}</p> : null}
+          {adresse ? <p>{adresse}</p> : null}
+          {isSiteInfoFilled(siteInfo.ide) ? (
+            <p>
+              <span className="text-zinc-300">IDE :</span>{" "}
+              {siteInfo.ide.trim()}
+            </p>
+          ) : null}
+          {isSiteInfoFilled(siteInfo.responsable) ? (
+            <p>
+              <span className="text-zinc-300">
+                Responsable de la publication :
+              </span>{" "}
+              {siteInfo.responsable.trim()}
+            </p>
+          ) : null}
           <p>
-            <strong className="text-white">IDE :</strong>{" "}
-            {siteInfo.ide.trim()}
+            <span className="text-zinc-300">E-mail :</span>{" "}
+            <a href={`mailto:${email}`} className="text-brand-300">
+              {email}
+            </a>
           </p>
-        ) : null}
-        {isSiteInfoFilled(siteInfo.responsable) ? (
+          {isSiteInfoFilled(siteInfo.telephone) ? (
+            <p>
+              <span className="text-zinc-300">Téléphone :</span>{" "}
+              <a
+                href={`tel:${telephone.replace(/\s/g, "")}`}
+                className="text-brand-300"
+              >
+                {telephone}
+              </a>
+            </p>
+          ) : null}
+        </section>
+
+        <section className="space-y-3">
+          <h2 className="text-base font-semibold text-white">Hébergement</h2>
+          <p>Vercel Inc., États-Unis — vercel.com</p>
+        </section>
+
+        <section className="space-y-3">
+          <h2 className="text-base font-semibold text-white">
+            Propriété intellectuelle
+          </h2>
           <p>
-            <strong className="text-white">Responsable :</strong>{" "}
-            {siteInfo.responsable.trim()}
+            Les textes, visuels et logos de ce site appartiennent à{" "}
+            {raisonSociale}, sauf mention contraire. Toute reproduction sans
+            autorisation est interdite.
           </p>
-        ) : null}
-        {(isSiteInfoFilled(siteInfo.adresse) ||
-          isSiteInfoFilled(siteInfo.ville)) && (
+        </section>
+
+        <section className="space-y-3">
+          <h2 className="text-base font-semibold text-white">
+            Exemples présentés sur le site
+          </h2>
           <p>
-            <strong className="text-white">Adresse :</strong>{" "}
-            {[siteInfo.adresse, siteInfo.ville]
-              .filter((part) => isSiteInfoFilled(part))
-              .map((part) => part.trim())
-              .join(", ")}
+            Les interfaces, schémas et données présentés sur ce site sont des
+            exemples fictifs qui illustrent le fonctionnement des systèmes VOXO
+            AI. Le contenu exact de chaque projet (canaux, outils connectés,
+            fonctionnalités) est défini dans le devis.
           </p>
-        )}
-        <p>
-          <strong className="text-white">Contact :</strong>{" "}
-          <a href={`mailto:${email}`} className="text-brand-300">
-            {email}
-          </a>{" "}
-          · {telephone}
-        </p>
-        <p>
-          Le site présente les services de consulting et systèmes IA proposés
-          par VOXO AI. Les contenus illustratifs (interfaces, schémas) sont des
-          exemples et ne constituent pas un engagement contractuel sur une
-          intégration spécifique non déployée pour votre compte.
-        </p>
+        </section>
       </div>
     </InnerPage>
   );

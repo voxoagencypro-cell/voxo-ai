@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
+import { FORM_SECTOR_OPTIONS } from "@/lib/form-sector-options";
 import type { Locale } from "@/lib/i18n";
 
 export type ContactPrefill = {
@@ -104,11 +105,21 @@ export function ContactForm({
           required
         />
       </div>
-      <Field
-        label="Secteur d'activité"
-        value={sector}
-        onChange={setSector}
-      />
+      <label className="grid gap-2 text-sm text-zinc-400">
+        Secteur d&apos;activité
+        <select
+          value={sector}
+          onChange={(e) => setSector(e.target.value)}
+          className="rounded-2xl border border-white/10 bg-black/50 px-4 py-3 text-white outline-none focus:border-brand-400/60"
+        >
+          <option value="">Sélectionnez votre secteur (facultatif)</option>
+          {FORM_SECTOR_OPTIONS.map((value) => (
+            <option key={value} value={value}>
+              {value}
+            </option>
+          ))}
+        </select>
+      </label>
       <label className="grid gap-2 text-sm text-zinc-400">
         Message
         <textarea

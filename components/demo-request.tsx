@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { FormEvent, useState } from "react";
+import { FORM_SECTOR_OPTIONS } from "@/lib/form-sector-options";
 
 type DemoRequestProps = {
   locale: string;
@@ -169,34 +170,11 @@ export function DemoRequest({ locale }: DemoRequestProps) {
                       <option value="" disabled>
                         Sélectionnez votre secteur
                       </option>
-
-                      <option value="Restaurant">
-                        Restaurant
-                      </option>
-
-                      <option value="Garage / Automobile">
-                        Garage / Automobile
-                      </option>
-
-                      <option value="Institut de beauté / Coiffure">
-                        Institut de beauté / Coiffure
-                      </option>
-
-                      <option value="Immobilier">
-                        Immobilier
-                      </option>
-
-                      <option value="Hôtel">
-                        Hôtel
-                      </option>
-
-                      <option value="Artisan / Service">
-                        Artisan / Service
-                      </option>
-
-                      <option value="Autre">
-                        Autre
-                      </option>
+                      {FORM_SECTOR_OPTIONS.map((value) => (
+                        <option key={value} value={value}>
+                          {value}
+                        </option>
+                      ))}
                     </select>
                   </div>
 

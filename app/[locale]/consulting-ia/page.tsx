@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { siteInfo } from "@/config/site-info";
 import { ServicePage } from "@/components/service-page";
 import { isLocale } from "@/lib/i18n";
 import { MARKETING_PHOTOS } from "@/lib/marketing-images";
+import { isSiteInfoFilled } from "@/lib/site-contact";
 import { pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata({
@@ -27,13 +29,18 @@ export default async function ConsultingIAPage({
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
 
+  const teamPhotoSrc = isSiteInfoFilled(siteInfo.photoEquipe)
+    ? siteInfo.photoEquipe.trim()
+    : undefined;
+
   return (
     <ServicePage
       locale={locale}
       eyebrow="CONSULTING IA"
       title="Comprendre votre métier avant la technologie"
       intro="Nous analysons comment vous attirez, traitez et suivez les demandes, puis proposons un plan concret — pas une liste d'outils."
-      photo={MARKETING_PHOTOS.consulting}
+      teamPhotoSrc={teamPhotoSrc}
+      photo={teamPhotoSrc ? undefined : MARKETING_PHOTOS.consulting}
       sections={[
         {
           title: "Analyse des besoins",

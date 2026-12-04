@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { InnerPage } from "@/components/inner-page";
 import { PhotoWithCredit } from "@/components/photo-with-credit";
@@ -23,6 +24,7 @@ export function ServicePage({
   sections,
   photo,
   illustration,
+  teamPhotoSrc,
 }: {
   locale: string;
   eyebrow: string;
@@ -31,10 +33,23 @@ export function ServicePage({
   sections: ServiceSection[];
   photo?: MarketingPhoto;
   illustration?: VoxoIllustrationKey;
+  teamPhotoSrc?: string;
 }) {
   return (
     <InnerPage locale={locale} eyebrow={eyebrow} title={title} text={intro}>
-      {illustration ? (
+      {teamPhotoSrc ? (
+        <figure className="mb-10 sm:mb-12">
+          <div className="relative aspect-[21/9] overflow-hidden rounded-2xl border border-white/10 sm:aspect-[2.4/1]">
+            <Image
+              src={teamPhotoSrc}
+              alt="Équipe VOXO AI"
+              fill
+              className="object-cover"
+              sizes="(max-width: 768px) 100vw, 1024px"
+            />
+          </div>
+        </figure>
+      ) : illustration ? (
         <VoxoIllustration
           asset={VOXO_ILLUSTRATIONS[illustration]}
           hero

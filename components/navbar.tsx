@@ -2,18 +2,12 @@
 
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
-import { ChevronDown, Globe2, LogIn, Menu, X } from "lucide-react";
+import { ChevronDown, Globe2, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Logo } from "@/components/logo";
 import type { Locale } from "@/lib/i18n";
 
 const locales: Locale[] = ["fr", "en", "de"];
-
-const loginLabels: Record<Locale, string> = {
-  fr: "Connexion",
-  en: "Login",
-  de: "Anmelden",
-};
 
 const languageLabels: Record<Locale, string> = {
   fr: "Langue",
@@ -217,15 +211,6 @@ export function Navbar({
           </div>
           ) : null}
 
-          {/* CONNEXION */}
-          <a
-            href="/login"
-            className="flex h-11 items-center gap-2 rounded-xl border border-white/10 px-4 text-sm font-medium text-zinc-300 transition hover:border-brand-400/40 hover:bg-brand-500/10 hover:text-white"
-          >
-            <LogIn size={17} />
-            {loginLabels[locale]}
-          </a>
-
           {/* DEMO */}
           <Button
             href={`/${locale}/demo`}
@@ -314,17 +299,6 @@ export function Navbar({
             </div>
           </div>
           ) : null}
-
-          {/* CONNEXION MOBILE */}
-          <a
-            href="/login"
-            onClick={() => setOpen(false)}
-            className="mt-3 flex h-12 items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/[.04] text-sm font-semibold text-white transition hover:bg-white/[.08]"
-          >
-            <LogIn size={18} />
-
-            {loginLabels[locale]}
-          </a>
 
           {/* DEMO MOBILE */}
           <Button

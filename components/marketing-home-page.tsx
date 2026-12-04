@@ -20,10 +20,13 @@ import {
   MarketingSection,
   SectionIntro,
 } from "@/components/marketing-primitives";
-import { PhotoWithCredit } from "@/components/photo-with-credit";
+import Image from "next/image";
+import { siteInfo } from "@/config/site-info";
+import { VoxoIllustration } from "@/components/voxo-illustration";
 import { JourneyStrip, WorkflowMockup } from "@/components/workflow-mockup";
 import { VoxoContainer } from "@/components/voxo/container";
-import { MARKETING_PHOTOS } from "@/lib/marketing-images";
+import { isSiteInfoFilled } from "@/lib/site-contact";
+import { VOXO_ILLUSTRATIONS } from "@/lib/voxo-marketing-assets";
 import type { Locale } from "@/lib/i18n";
 
 const pains = [
@@ -163,7 +166,7 @@ export function MarketingHomePage({ locale }: { locale: Locale }) {
           description="Acquisition, réponses, qualification, rendez-vous et CRM dans un seul parcours — avec reprise humaine quand la décision l'exige."
         />
         <JourneyStrip />
-        <div className="mt-10 grid gap-8 lg:grid-cols-2 lg:items-start lg:gap-10">
+        <div className="mt-10 grid gap-8 lg:grid-cols-2 lg:items-center lg:gap-10">
           <div className="voxo-card p-5 sm:p-6">
             <p className="text-sm leading-7 text-zinc-300">
               Lorsqu&apos;une demande nécessite une décision humaine, elle est
@@ -171,9 +174,10 @@ export function MarketingHomePage({ locale }: { locale: Locale }) {
               canal, qualification et prochaines actions.
             </p>
           </div>
-          <PhotoWithCredit
-            photo={MARKETING_PHOTOS.clientRelation}
+          <VoxoIllustration
+            asset={VOXO_ILLUSTRATIONS.agentsN8n}
             aspect="aspect-[4/3]"
+            showCaption={false}
           />
         </div>
       </MarketingSection>
@@ -213,10 +217,25 @@ export function MarketingHomePage({ locale }: { locale: Locale }) {
               </Button>
             </div>
           </div>
-          <PhotoWithCredit
-            photo={MARKETING_PHOTOS.workspace}
-            aspect="aspect-[4/3]"
-          />
+          {isSiteInfoFilled(siteInfo.photoEquipe) ? (
+            <figure>
+              <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-white/10">
+                <Image
+                  src={siteInfo.photoEquipe.trim()}
+                  alt="Équipe VOXO AI"
+                  fill
+                  className="object-cover"
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                />
+              </div>
+            </figure>
+          ) : (
+            <VoxoIllustration
+              asset={VOXO_ILLUSTRATIONS.crmVoxo}
+              aspect="aspect-[4/3]"
+              showCaption={false}
+            />
+          )}
         </div>
       </MarketingSection>
 
