@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
+import { Sora } from "next/font/google";
 import { Logo } from "@/components/logo";
 import {
   PortailPageIntro,
@@ -7,11 +8,18 @@ import {
   PortailValueBullets,
   PortailValuePropositionAside,
 } from "@/components/portail-marketing-static";
+import { PortailWorkflowCard } from "@/components/portail-workflow-card";
 import { ProspectGateForm } from "@/components/prospect-gate-form";
 import { VoxoContainer } from "@/components/voxo/container";
-import { WorkflowMockup } from "@/components/workflow-mockup";
 import { isLocale, type Locale } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
+import "./portail-vx.css";
+
+const sora = Sora({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+});
 
 export const metadata = pageMetadata(
   "/portail",
@@ -21,12 +29,11 @@ export const metadata = pageMetadata(
 
 function PortailFormFallback() {
   return (
-    <div className="voxo-card mt-5 animate-pulse p-5 sm:p-6" aria-hidden>
-      <div className="h-6 w-2/3 rounded bg-white/10" />
+    <div className="vx-skeleton-card" aria-hidden>
+      <div className="h-6 w-2/3 rounded bg-white/20" />
       <div className="mt-4 space-y-3">
-        <div className="h-10 rounded bg-white/5" />
-        <div className="h-10 rounded bg-white/5" />
-        <div className="h-10 rounded bg-white/5" />
+        <div className="h-16 rounded-xl bg-white/10" />
+        <div className="h-16 rounded-xl bg-white/10" />
       </div>
     </div>
   );
@@ -46,9 +53,10 @@ export default async function PortailPage({
   const typedLocale = locale as Locale;
 
   return (
-    <main className="hero-noise relative min-h-screen bg-[#02050b] py-5 sm:py-8">
-      <VoxoContainer size="wide" className="relative">
-        <div className="flex justify-center">
+    <main className={`vx-portail ${sora.className}`}>
+      <div className="vx-portail-orbit" aria-hidden />
+      <VoxoContainer size="wide" className="vx-portail-inner">
+        <div className="vx-logo-wrap">
           <Logo locale={typedLocale} />
         </div>
 
@@ -60,16 +68,14 @@ export default async function PortailPage({
             <Suspense fallback={<PortailFormFallback />}>
               <ProspectGateForm locale={typedLocale} />
             </Suspense>
-            <div className="mt-8 lg:hidden">
-              <PortailValueBullets className="space-y-3" />
+            <div className="vx-mobile-bullets mt-8 lg:hidden">
+              <PortailValueBullets className="space-y-3" variant="mobile" />
             </div>
           </div>
 
           <aside className="mt-10 hidden lg:mt-2 lg:block">
             <PortailValuePropositionAside />
-            <div className="mt-6">
-              <WorkflowMockup />
-            </div>
+            <PortailWorkflowCard />
           </aside>
         </div>
       </VoxoContainer>

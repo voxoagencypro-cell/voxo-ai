@@ -3,10 +3,14 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { FieldError, Label } from "@/components/ui/label";
+import type { LucideIcon } from "lucide-react";
+import { ArrowRight, Check, Loader2 } from "lucide-react";
 import type { Locale } from "@/lib/i18n";
+import {
+  CHANNEL_CHIP_ICONS,
+  EMPLOYEE_CHIP_ICONS,
+  PRIORITY_CHIP_ICONS,
+} from "@/lib/portail-chip-icons";
 import { getSafeNextPath } from "@/lib/safe-next-path";
 import {
   CHANNEL_LABELS,
@@ -21,7 +25,6 @@ import {
 
 const TOTAL_STEPS = 4;
 
-/** Libellés portail uniquement — valeurs API inchangées. */
 const PORTAL_PRIORITY_LABELS: Record<PriorityOption, string> = {
   acquisition: "Trouver plus de clients",
   ads: "Rendre ma publicité plus rentable",
@@ -74,6 +77,33 @@ const initialState: FormState = {
   marketingConsent: false,
 };
 
+function VxChip({
+  label,
+  icon: Icon,
+  pressed,
+  onToggle,
+}: {
+  label: string;
+  icon: LucideIcon;
+  pressed: boolean;
+  onToggle: () => void;
+}) {
+  return (
+    <button
+      type="button"
+      className={pressed ? "vx-chip vx-chip-on" : "vx-chip"}
+      aria-pressed={pressed}
+      onClick={onToggle}
+    >
+      <span className="vx-chip-tile">
+        <Icon size={18} strokeWidth={2.25} aria-hidden />
+      </span>
+      <span className="vx-chip-label">{label}</span>
+      {pressed ? <Check className="vx-chip-check" size={18} aria-hidden /> : null}
+    </button>
+  );
+}
+
 export function ProspectGateForm({ locale }: { locale: Locale }) {
   const searchParams = useSearchParams();
   const nextUrl = searchParams.get("next");
@@ -87,6 +117,8 @@ export function ProspectGateForm({ locale }: { locale: Locale }) {
   const [submitting, setSubmitting] = useState(false);
   const [success, setSuccess] = useState(false);
   const [destination, setDestination] = useState(`/${locale}`);
+
+  const progressPct = Math.round((step / TOTAL_STEPS) * 100);
 
   useEffect(() => {
     formTopRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -266,380 +298,366 @@ export function ProspectGateForm({ locale }: { locale: Locale }) {
 
   const firstName = firstNameFromContactName(form.contactName);
 
-  const navButtonClass =
-    "h-12 flex-1 text-base sm:h-11 sm:text-sm min-h-[3rem] sm:min-h-0";
+  if (success) {
+    return (
+      <div ref={formTopRef} className="vx-success" role="status">
+        <div className="vx-success-tile">
+          <Check size={44} strokeWidth={2.5} aria-hidden />
+        </div>
+        <h2 className="vx-success-title">
+          Merci {firstName ? `${firstName} ` : ""}!
+        </h2>
+        <p className="vx-success-lead">
+          Votre demande est bien enregistrée. Nous vous recontactons très vite.
+        </p>
+        <div className="vx-form-card vx-success-card">
+          <p className="vx-success-card-text">
+            Le site s&apos;ouvre dans quelques secondes
+          </p>
+          <div className="vx-success-progress" aria-hidden>
+            <div className="vx-success-progress-fill" />
+          </div>
+          <div className="vx-success-actions">
+            <button
+              type="button"
+              className="vx-btn vx-btn--block"
+              onClick={navigateAfterSuccess}
+            >
+              Découvrir le site
+              <ArrowRight size={20} aria-hidden />
+            </button>
+            <Link
+              href={`/${locale}/demo`}
+              className="vx-btn-secondary"
+            >
+              Réserver ma démo gratuite
+            </Link>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div ref={formTopRef}>
-      {success ? (
-                <div
-                  className="rounded-2xl border border-brand-400/30 bg-brand-500/10 p-6 text-center sm:p-8"
-                  role="status"
-                >
-                  <p className="text-lg font-semibold">
-                    {firstName
-                      ? `Merci ${firstName} ! Votre demande est bien enregistrée.`
-                      : "Merci ! Votre demande est bien enregistrée."}
-                  </p>
-                  <p className="mt-2 text-sm text-zinc-300">
-                    Le site s&apos;ouvre dans quelques secondes.
-                  </p>
-                  <div className="mt-6 flex flex-col gap-3">
-                    <Button
-                      type="button"
-                      onClick={navigateAfterSuccess}
-                      className="h-12 w-full text-base"
-                    >
-                      Découvrir le site
-                    </Button>
-                    <Button
-                      type="button"
-                      variant="outline"
-                      className="h-12 w-full text-base"
-                      href={`/${locale}/demo`}
-                    >
-                      Réserver ma démo gratuite
-                    </Button>
-                  </div>
+      <div className="vx-step-meta">
+        <p className="vx-step-label">
+          Étape {step} sur {TOTAL_STEPS}
+        </p>
+        <p className="vx-step-pct">{progressPct} %</p>
+      </div>
+      <div className="vx-progress-track" aria-hidden>
+        <div
+          className="vx-progress-fill"
+          style={{ width: `${progressPct}%` }}
+        />
+      </div>
+
+      <div className="vx-form-card">
+        <h2
+          ref={stepTitleRef}
+          tabIndex={-1}
+          className="vx-step-title"
+        >
+          {stepTitles[step - 1]}
+        </h2>
+        {stepSubtitles[step] && (
+          <p className="vx-step-sub">{stepSubtitles[step]}</p>
+        )}
+
+        {step === 1 && (
+          <div className="mt-4 space-y-4">
+            <div className="vx-chip-grid vx-chip-grid--2">
+              {PRIORITY_OPTIONS.map((p) => (
+                <VxChip
+                  key={p}
+                  label={PORTAL_PRIORITY_LABELS[p]}
+                  icon={PRIORITY_CHIP_ICONS[p]}
+                  pressed={form.priorities.includes(p)}
+                  onToggle={() => togglePriority(p)}
+                />
+              ))}
+            </div>
+            {errors.priorities && (
+              <p className="vx-field-error" role="alert" id="priorities">
+                {errors.priorities}
+              </p>
+            )}
+
+            {form.priorities.length > 1 && (
+              <fieldset>
+                <hr className="vx-priority-sep" />
+                <legend className="vx-priority-legend">
+                  Et si vous ne deviez en garder qu&apos;une ?
+                </legend>
+                <div className="vx-priority-options">
+                  {form.priorities.map((p) => {
+                    const selected = form.topPriority === p;
+                    return (
+                      <label
+                        key={p}
+                        className={
+                          selected
+                            ? "vx-priority-option vx-priority-option--on"
+                            : "vx-priority-option"
+                        }
+                      >
+                        <input
+                          type="radio"
+                          name="topPriority"
+                          id={
+                            p === form.priorities[0] ? "topPriority" : undefined
+                          }
+                          checked={selected}
+                          onChange={() =>
+                            setForm({ ...form, topPriority: p })
+                          }
+                        />
+                        <span className="vx-priority-dot" aria-hidden />
+                        {PORTAL_PRIORITY_LABELS[p]}
+                      </label>
+                    );
+                  })}
                 </div>
-      ) : (
-        <>
-          <p className="text-center text-xs font-medium text-brand-300 lg:text-left">
-                    Étape {step} sur {TOTAL_STEPS}
+                {errors.topPriority && (
+                  <p className="vx-field-error" role="alert">
+                    {errors.topPriority}
                   </p>
-                  <div className="mt-2 h-1 overflow-hidden rounded-full bg-white/10">
-                    <div
-                      className="h-full rounded-full bg-brand-500 transition-all duration-300"
-                      style={{ width: `${(step / TOTAL_STEPS) * 100}%` }}
-                    />
-                  </div>
+                )}
+              </fieldset>
+            )}
+          </div>
+        )}
 
-                  <div className="voxo-card mt-5 p-5 sm:p-6">
-                    <h2
-                      ref={stepTitleRef}
-                      tabIndex={-1}
-                      className="text-lg font-semibold outline-none"
-                    >
-                      {stepTitles[step - 1]}
-                    </h2>
-                    {stepSubtitles[step] && (
-                      <p className="mt-1 text-sm text-zinc-400">
-                        {stepSubtitles[step]}
-                      </p>
-                    )}
+        {step === 2 && (
+          <div className="mt-4">
+            <div className="vx-chip-grid vx-chip-grid--2">
+              {CHANNEL_OPTIONS.map((c) => (
+                <VxChip
+                  key={c}
+                  label={CHANNEL_LABELS[c]}
+                  icon={CHANNEL_CHIP_ICONS[c]}
+                  pressed={form.channels.includes(c)}
+                  onToggle={() => toggleChannel(c)}
+                />
+              ))}
+            </div>
+            {errors.channels && (
+              <p className="vx-field-error" role="alert">
+                {errors.channels}
+              </p>
+            )}
+          </div>
+        )}
 
-                    {step === 1 && (
-                      <div className="mt-4 space-y-4">
-                        <div className="grid gap-2">
-                          {PRIORITY_OPTIONS.map((p) => (
-                            <button
-                              key={p}
-                              type="button"
-                              onClick={() => togglePriority(p)}
-                              className={`marketing-choice ${
-                                form.priorities.includes(p)
-                                  ? "marketing-choice-selected"
-                                  : "marketing-choice-default"
-                              }`}
-                            >
-                              {PORTAL_PRIORITY_LABELS[p]}
-                            </button>
-                          ))}
-                        </div>
-                        {errors.priorities && (
-                          <FieldError id="priorities">
-                            {errors.priorities}
-                          </FieldError>
-                        )}
+        {step === 3 && (
+          <div className="mt-2">
+            <div className="vx-field">
+              <label className="vx-label" htmlFor="companyName">
+                Nom de l&apos;entreprise
+              </label>
+              <input
+                id="companyName"
+                autoComplete="organization"
+                value={form.companyName}
+                className={
+                  errors.companyName ? "vx-input vx-input--invalid" : "vx-input"
+                }
+                onChange={(e) =>
+                  setForm({ ...form, companyName: e.target.value })
+                }
+              />
+              {errors.companyName && (
+                <p className="vx-field-error" role="alert">
+                  {errors.companyName}
+                </p>
+              )}
+            </div>
+            <fieldset className="vx-field">
+              <legend className="vx-label">Nombre d&apos;employés</legend>
+              <div className="vx-chip-grid vx-chip-grid--2 mt-2">
+                {EMPLOYEE_RANGES.map((range) => (
+                  <VxChip
+                    key={range}
+                    label={employeeLabels[range]}
+                    icon={EMPLOYEE_CHIP_ICONS[range]}
+                    pressed={form.employeeRange === range}
+                    onToggle={() =>
+                      setForm({ ...form, employeeRange: range })
+                    }
+                  />
+                ))}
+              </div>
+              {errors.employeeRange && (
+                <p className="vx-field-error" role="alert">
+                  {errors.employeeRange}
+                </p>
+              )}
+            </fieldset>
+          </div>
+        )}
 
-                        {form.priorities.length > 1 && (
-                          <fieldset className="border-t border-white/10 pt-4">
-                            <legend className="text-sm font-medium text-zinc-200">
-                              Et si vous ne deviez en garder qu&apos;une ?
-                            </legend>
-                            <div className="mt-3 grid gap-2">
-                              {form.priorities.map((p) => (
-                                <label
-                                  key={p}
-                                  className={`flex cursor-pointer items-center gap-3 rounded-xl border px-3 py-2.5 text-sm ${
-                                    form.topPriority === p
-                                      ? "border-brand-400/60 bg-brand-500/15"
-                                      : "border-white/10 bg-[#0b111d]"
-                                  }`}
-                                >
-                                  <input
-                                    type="radio"
-                                    name="topPriority"
-                                    id={
-                                      p === form.priorities[0]
-                                        ? "topPriority"
-                                        : undefined
-                                    }
-                                    checked={form.topPriority === p}
-                                    onChange={() =>
-                                      setForm({ ...form, topPriority: p })
-                                    }
-                                    className="text-brand-500"
-                                  />
-                                  {PORTAL_PRIORITY_LABELS[p]}
-                                </label>
-                              ))}
-                            </div>
-                            {errors.topPriority && (
-                              <FieldError>{errors.topPriority}</FieldError>
-                            )}
-                          </fieldset>
-                        )}
-                      </div>
-                    )}
+        {step === 4 && (
+          <div className="mt-2">
+            <div className="vx-field">
+              <label className="vx-label" htmlFor="contactName">
+                Nom et prénom
+              </label>
+              <input
+                id="contactName"
+                autoComplete="name"
+                value={form.contactName}
+                className={
+                  errors.contactName ? "vx-input vx-input--invalid" : "vx-input"
+                }
+                onChange={(e) =>
+                  setForm({ ...form, contactName: e.target.value })
+                }
+              />
+              {errors.contactName && (
+                <p className="vx-field-error" role="alert">
+                  {errors.contactName}
+                </p>
+              )}
+            </div>
+            <div className="vx-field">
+              <label className="vx-label" htmlFor="email">
+                E-mail
+              </label>
+              <input
+                id="email"
+                type="email"
+                inputMode="email"
+                autoComplete="email"
+                value={form.email}
+                className={errors.email ? "vx-input vx-input--invalid" : "vx-input"}
+                onChange={(e) => setForm({ ...form, email: e.target.value })}
+              />
+              {errors.email && (
+                <p className="vx-field-error" role="alert">
+                  {errors.email}
+                </p>
+              )}
+            </div>
+            <div className="vx-field">
+              <label className="vx-label" htmlFor="phone">
+                Téléphone
+              </label>
+              <input
+                id="phone"
+                type="tel"
+                inputMode="tel"
+                autoComplete="tel"
+                placeholder="+41 79 000 00 00"
+                value={form.phone}
+                className={errors.phone ? "vx-input vx-input--invalid" : "vx-input"}
+                onChange={(e) => setForm({ ...form, phone: e.target.value })}
+              />
+              {errors.phone && (
+                <p className="vx-field-error" role="alert">
+                  {errors.phone}
+                </p>
+              )}
+            </div>
 
-                    {step === 2 && (
-                      <div className="mt-4">
-                        <div className="grid gap-2 sm:grid-cols-2">
-                          {CHANNEL_OPTIONS.map((c) => (
-                            <button
-                              key={c}
-                              type="button"
-                              onClick={() => toggleChannel(c)}
-                              className={`marketing-choice ${
-                                form.channels.includes(c)
-                                  ? "marketing-choice-selected"
-                                  : "marketing-choice-default"
-                              }`}
-                            >
-                              {CHANNEL_LABELS[c]}
-                            </button>
-                          ))}
-                        </div>
-                        {errors.channels && (
-                          <FieldError>{errors.channels}</FieldError>
-                        )}
-                      </div>
-                    )}
+            <div className="vx-field">
+              <label className="vx-label" htmlFor="optionalDetail">
+                Un détail à ajouter ? (facultatif)
+              </label>
+              <textarea
+                id="optionalDetail"
+                rows={3}
+                value={form.optionalDetail}
+                onChange={(e) =>
+                  setForm({ ...form, optionalDetail: e.target.value })
+                }
+                className="vx-textarea"
+              />
+            </div>
 
-                    {step === 3 && (
-                      <div className="mt-4 space-y-4">
-                        <div>
-                          <Label htmlFor="companyName">
-                            Nom de l&apos;entreprise
-                          </Label>
-                          <Input
-                            id="companyName"
-                            autoComplete="organization"
-                            value={form.companyName}
-                            invalid={Boolean(errors.companyName)}
-                            onChange={(e) =>
-                              setForm({ ...form, companyName: e.target.value })
-                            }
-                            className="mt-1.5"
-                          />
-                          {errors.companyName && (
-                            <FieldError>{errors.companyName}</FieldError>
-                          )}
-                        </div>
-                        <fieldset>
-                          <legend className="text-sm text-zinc-300">
-                            Nombre d&apos;employés
-                          </legend>
-                          <div className="mt-2 grid grid-cols-2 gap-2">
-                            {EMPLOYEE_RANGES.map((range) => (
-                              <button
-                                key={range}
-                                type="button"
-                                onClick={() =>
-                                  setForm({ ...form, employeeRange: range })
-                                }
-                                className={`marketing-choice ${
-                                  form.employeeRange === range
-                                    ? "marketing-choice-selected"
-                                    : "marketing-choice-default"
-                                }`}
-                              >
-                                {employeeLabels[range]}
-                              </button>
-                            ))}
-                          </div>
-                          {errors.employeeRange && (
-                            <FieldError>{errors.employeeRange}</FieldError>
-                          )}
-                        </fieldset>
-                      </div>
-                    )}
+            <label className="vx-consent">
+              <input
+                type="checkbox"
+                checked={form.marketingConsent}
+                onChange={(e) =>
+                  setForm({
+                    ...form,
+                    marketingConsent: e.target.checked,
+                  })
+                }
+                className="mt-0.5 h-4 w-4 rounded border-zinc-300 text-[#0026FC] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0026FC]"
+              />
+              <span>
+                J&apos;accepte de recevoir des actualités et offres de VOXO AI.
+                Je peux me désinscrire à tout moment.
+              </span>
+            </label>
 
-                    {step === 4 && (
-                      <div className="mt-4 space-y-4">
-                        <div>
-                          <Label htmlFor="contactName">Nom et prénom</Label>
-                          <Input
-                            id="contactName"
-                            autoComplete="name"
-                            value={form.contactName}
-                            invalid={Boolean(errors.contactName)}
-                            onChange={(e) =>
-                              setForm({ ...form, contactName: e.target.value })
-                            }
-                            className="mt-1.5"
-                          />
-                          {errors.contactName && (
-                            <FieldError>{errors.contactName}</FieldError>
-                          )}
-                        </div>
-                        <div>
-                          <Label htmlFor="email">E-mail</Label>
-                          <Input
-                            id="email"
-                            type="email"
-                            inputMode="email"
-                            autoComplete="email"
-                            value={form.email}
-                            invalid={Boolean(errors.email)}
-                            onChange={(e) =>
-                              setForm({ ...form, email: e.target.value })
-                            }
-                            className="mt-1.5"
-                          />
-                          {errors.email && (
-                            <FieldError>{errors.email}</FieldError>
-                          )}
-                        </div>
-                        <div>
-                          <Label htmlFor="phone">Téléphone</Label>
-                          <Input
-                            id="phone"
-                            type="tel"
-                            inputMode="tel"
-                            autoComplete="tel"
-                            placeholder="+41 79 000 00 00"
-                            value={form.phone}
-                            invalid={Boolean(errors.phone)}
-                            onChange={(e) =>
-                              setForm({ ...form, phone: e.target.value })
-                            }
-                            className="mt-1.5"
-                          />
-                          {errors.phone && (
-                            <FieldError>{errors.phone}</FieldError>
-                          )}
-                        </div>
+            <p className="vx-legal-note">
+              Nous utiliserons vos coordonnées pour vous recontacter au sujet de
+              votre demande.{" "}
+              <Link href={`/${locale}/politique-confidentialite`}>
+                Politique de confidentialité
+              </Link>
+            </p>
 
-                        <div>
-                          <label
-                            htmlFor="optionalDetail"
-                            className="text-sm text-zinc-300"
-                          >
-                            Un détail à ajouter ? (facultatif)
-                          </label>
-                          <textarea
-                            id="optionalDetail"
-                            rows={2}
-                            value={form.optionalDetail}
-                            onChange={(e) =>
-                              setForm({
-                                ...form,
-                                optionalDetail: e.target.value,
-                              })
-                            }
-                            className="marketing-input mt-1"
-                          />
-                        </div>
+            {submitError && (
+              <p className="vx-field-error" role="alert">
+                {submitError}
+              </p>
+            )}
 
-                        <label className="flex items-start gap-2 text-xs text-zinc-400">
-                          <input
-                            type="checkbox"
-                            checked={form.marketingConsent}
-                            onChange={(e) =>
-                              setForm({
-                                ...form,
-                                marketingConsent: e.target.checked,
-                              })
-                            }
-                            className="mt-0.5 h-4 w-4 rounded border-white/20 text-brand-500"
-                          />
-                          <span>
-                            J&apos;accepte de recevoir des actualités et offres de
-                            VOXO AI. Je peux me désinscrire à tout moment.
-                          </span>
-                        </label>
+            <div className="mt-4 space-y-3">
+              <button
+                type="button"
+                className="vx-btn vx-btn--block"
+                disabled={submitting}
+                onClick={handleSubmit}
+              >
+                {submitting ? (
+                  <>
+                    <Loader2 className="animate-spin" size={20} aria-hidden />
+                    Envoi en cours…
+                  </>
+                ) : (
+                  <>
+                    Découvrir VOXO AI
+                    <ArrowRight size={20} aria-hidden />
+                  </>
+                )}
+              </button>
+              <button
+                type="button"
+                className="vx-btn-back w-full text-center"
+                onClick={goBack}
+              >
+                Retour
+              </button>
+            </div>
+          </div>
+        )}
 
-                        <p className="text-xs leading-5 text-zinc-500">
-                          Nous utiliserons vos coordonnées pour vous recontacter
-                          au sujet de votre demande.{" "}
-                          <Link
-                            href={`/${locale}/politique-confidentialite`}
-                            className="text-brand-300 underline underline-offset-2"
-                          >
-                            Politique de confidentialité
-                          </Link>
-                        </p>
+        {step < 4 && (
+          <div className="vx-nav-row">
+            {step > 1 ? (
+              <button type="button" className="vx-btn-back" onClick={goBack}>
+                Retour
+              </button>
+            ) : (
+              <span className="w-16 shrink-0" aria-hidden />
+            )}
+            <button type="button" className="vx-btn" onClick={goNext}>
+              Continuer
+              <ArrowRight size={20} aria-hidden />
+            </button>
+          </div>
+        )}
 
-                        {submitError && (
-                          <p className="text-sm text-red-400" role="alert">
-                            {submitError}
-                          </p>
-                        )}
+      </div>
 
-                        <Button
-                          type="button"
-                          loading={submitting}
-                          disabled={submitting}
-                          onClick={handleSubmit}
-                          className="h-12 w-full text-base sm:text-sm"
-                        >
-                          {submitting
-                            ? "Envoi en cours…"
-                            : "Découvrir VOXO AI"}
-                        </Button>
-                      </div>
-                    )}
-
-                    {step < 4 && (
-                      <div className="mt-6 flex gap-3">
-                        {step > 1 ? (
-                          <Button
-                            type="button"
-                            variant="outline"
-                            onClick={goBack}
-                            className={navButtonClass}
-                          >
-                            Retour
-                          </Button>
-                        ) : (
-                          <span className="flex-1" />
-                        )}
-                        <Button
-                          type="button"
-                          onClick={goNext}
-                          className={navButtonClass}
-                        >
-                          Continuer
-                        </Button>
-                      </div>
-                    )}
-
-                    {step === 4 && (
-                      <div className="mt-4">
-                        <Button
-                          type="button"
-                          variant="outline"
-                          onClick={goBack}
-                          className="h-12 w-full text-base sm:h-11 sm:text-sm"
-                        >
-                          Retour
-                        </Button>
-                      </div>
-                    )}
-                  </div>
-
-          <p className="mt-4 text-center text-xs text-zinc-500 lg:text-left">
-            <Link
-              href={`/${locale}/mentions-legales`}
-              className="underline underline-offset-2 hover:text-zinc-300"
-            >
-              Mentions légales
-            </Link>
-          </p>
-        </>
-      )}
+      <p className="vx-footer-legal">
+        <Link href={`/${locale}/mentions-legales`}>Mentions légales</Link>
+      </p>
     </div>
   );
 }
