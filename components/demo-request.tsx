@@ -243,7 +243,7 @@ export function DemoRequest({ locale }: DemoRequestProps) {
                   href={`/${locale}/portail?next=${encodeURIComponent(`/${locale}`)}`}
                   className="mt-8 text-sm font-medium text-brand-300 underline-offset-4 transition hover:text-brand-200 hover:underline"
                 >
-                  Préparez votre démo en 2 minutes : répondez à 5 questions
+                  Préparez votre démo en 2 minutes : 4 étapes sur le portail
                 </Link>
               </div>
             )}

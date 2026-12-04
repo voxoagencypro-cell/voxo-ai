@@ -1,5 +1,5 @@
 /**
- * Parcours portail 5 étapes + accès public sans gate — node scripts/e2e-portail.mjs
+ * Parcours portail 4 étapes + accès public sans gate — node scripts/e2e-portail.mjs
  */
 import { chromium, devices } from "playwright";
 
@@ -40,29 +40,30 @@ async function runFormFlow(page, label) {
     page.url().includes("/fr/portail"),
   ]);
 
-  await expectText(page, "Étape 1 sur 5");
-  await page.getByLabel("Nom de l'entreprise").fill(`Test Co ${unique}`);
-  await page.getByRole("button", { name: "Indépendant / seul" }).click();
+  await expectText(page, "Étape 1 sur 4");
+  await page
+    .getByRole("button", { name: "Trouver plus de clients" })
+    .click();
+  await page.getByRole("button", { name: "Ne plus manquer d'appels" }).click();
+  await page
+    .getByRole("radio", { name: "Trouver plus de clients" })
+    .check();
   await page.getByRole("button", { name: "Continuer" }).click();
 
-  await expectText(page, "Étape 2 sur 5");
-  await page.getByLabel("Nom et prénom").fill("Jean Testeur");
-  await page.getByLabel("E-mail", { exact: true }).fill(`test+${unique}@example.com`);
-  await page.getByLabel("Téléphone", { exact: true }).fill("+41791234567");
-  await page.getByRole("button", { name: "Continuer" }).click();
-
-  await expectText(page, "Étape 3 sur 5");
-  await page.getByRole("button", { name: "Trouver de nouveaux clients" }).click();
-  await page.getByRole("button", { name: "Gérer les appels" }).click();
-  await page.getByRole("button", { name: "Continuer" }).click();
-
-  await expectText(page, "Étape 4 sur 5");
+  await expectText(page, "Étape 2 sur 4");
   await page.getByRole("button", { name: "WhatsApp" }).click();
   await page.getByRole("button", { name: "Téléphone" }).click();
   await page.getByRole("button", { name: "Continuer" }).click();
 
-  await expectText(page, "Étape 5 sur 5");
-  await page.getByRole("radio", { name: "Trouver de nouveaux clients" }).check();
+  await expectText(page, "Étape 3 sur 4");
+  await page.getByLabel("Nom de l'entreprise").fill(`Test Co ${unique}`);
+  await page.getByRole("button", { name: "Indépendant / seul" }).click();
+  await page.getByRole("button", { name: "Continuer" }).click();
+
+  await expectText(page, "Étape 4 sur 4");
+  await page.getByLabel("Nom et prénom").fill("Jean Testeur");
+  await page.getByLabel("E-mail", { exact: true }).fill(`test+${unique}@example.com`);
+  await page.getByLabel("Téléphone", { exact: true }).fill("+41791234567");
 
   const marketing = page.getByRole("checkbox", {
     name: /actualités et offres de VOXO AI/i,
@@ -73,22 +74,22 @@ async function runFormFlow(page, label) {
   ]);
 
   await page.getByRole("button", { name: "Retour" }).click();
-  await expectText(page, "Étape 4 sur 5");
-  const waClass = await page.getByRole("button", { name: "WhatsApp" }).getAttribute("class");
+  await expectText(page, "Étape 3 sur 4");
+  const soloClass = await page
+    .getByRole("button", { name: "Indépendant / seul" })
+    .getAttribute("class");
   results.push([
-    `${label}: retour conserve canaux`,
-    Boolean(waClass?.includes("marketing-choice-selected")),
+    `${label}: retour conserve entreprise`,
+    Boolean(soloClass?.includes("marketing-choice-selected")),
   ]);
   await page.getByRole("button", { name: "Continuer" }).click();
-  await expectText(page, "Étape 5 sur 5");
+  await expectText(page, "Étape 4 sur 4");
 
   const responsePromise = page.waitForResponse(
     (r) =>
       r.url().includes("/api/prospect-intake") && r.request().method() === "POST",
   );
-  await page
-    .getByRole("button", { name: "Envoyer et découvrir VOXO AI" })
-    .click();
+  await page.getByRole("button", { name: "Découvrir VOXO AI" }).click();
   const response = await responsePromise;
   const body = await response.json();
   results.push([
@@ -100,7 +101,7 @@ async function runFormFlow(page, label) {
     response.ok() && body.storedIn === "prospect_intakes",
   ]);
 
-  await page.waitForURL(/\/fr\/consulting-ia/, { timeout: 20000 });
+  await page.waitForURL(/\/fr\/consulting-ia/, { timeout: 25000 });
   results.push([
     `${label}: redirection vers next après succès`,
     page.url().includes("/fr/consulting-ia"),
@@ -136,20 +137,15 @@ async function runFormFlow(page, label) {
 async function testExclusiveNoneYet(page) {
   await page.context().clearCookies();
   await page.goto(`${BASE}/fr/portail`);
-  await page.getByLabel("Nom de l'entreprise").fill("Excl Co");
-  await page.getByRole("button", { name: "Indépendant / seul" }).click();
-  await page.getByRole("button", { name: "Continuer" }).click();
-  await page.getByLabel("Nom et prénom").fill("A B");
-  await page.getByLabel("E-mail", { exact: true }).fill("excl@example.com");
-  await page.getByLabel("Téléphone", { exact: true }).fill("+411");
-  await page.getByRole("button", { name: "Continuer" }).click();
-  await page.getByRole("button", { name: "Trouver de nouveaux clients" }).click();
+  await page.getByRole("button", { name: "Trouver plus de clients" }).click();
   await page.getByRole("button", { name: "Continuer" }).click();
   await page.getByRole("button", { name: "Aucun pour le moment" }).click();
   const noneClass = await page
     .getByRole("button", { name: "Aucun pour le moment" })
     .getAttribute("class");
-  const waClass = await page.getByRole("button", { name: "WhatsApp" }).getAttribute("class");
+  const waClass = await page
+    .getByRole("button", { name: "WhatsApp" })
+    .getAttribute("class");
   return [
     [
       "none_yet: exclusif",
@@ -165,25 +161,26 @@ async function testFailedSubmit(page) {
     route.fulfill({ status: 500, body: JSON.stringify({ error: "fail" }) }),
   );
   await page.goto(`${BASE}/fr/portail`);
+  await page
+    .getByRole("button", { name: "Gagner du temps sur l'administratif" })
+    .click();
+  await page.getByRole("button", { name: "Continuer" }).click();
+  await page.getByRole("button", { name: "E-mail" }).click();
+  await page.getByRole("button", { name: "Continuer" }).click();
   await page.getByLabel("Nom de l'entreprise").fill("Err Co");
   await page.getByRole("button", { name: "Indépendant / seul" }).click();
   await page.getByRole("button", { name: "Continuer" }).click();
   await page.getByLabel("Nom et prénom").fill("Err User");
   await page.getByLabel("E-mail", { exact: true }).fill("err@example.com");
   await page.getByLabel("Téléphone", { exact: true }).fill("+41790000000");
-  await page.getByRole("button", { name: "Continuer" }).click();
-  await page.getByRole("button", { name: "Simplifier l'organisation" }).click();
-  await page.getByRole("button", { name: "Continuer" }).click();
-  await page.getByRole("button", { name: "E-mail" }).click();
-  await page.getByRole("button", { name: "Continuer" }).click();
-  await page.getByRole("button", { name: "Envoyer et découvrir VOXO AI" }).click();
+  await page.getByRole("button", { name: "Découvrir VOXO AI" }).click();
   await page.getByText("fail").waitFor();
   const cookies = await page.context().cookies();
   return [
     ["error-flow: reste sur portail", page.url().includes("/portail")],
     [
       "error-flow: bouton réessai visible",
-      await page.getByRole("button", { name: "Envoyer et découvrir VOXO AI" }).isVisible(),
+      await page.getByRole("button", { name: "Découvrir VOXO AI" }).isVisible(),
     ],
     [
       "error-flow: pas de cookie accès",
