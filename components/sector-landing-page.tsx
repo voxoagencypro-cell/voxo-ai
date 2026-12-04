@@ -137,9 +137,8 @@ export function SectorLandingPage({
             ))}
           </div>
           <p className="mt-8 text-sm text-zinc-500">
-            Les intégrations (Meta, Google, WhatsApp, agendas, CRM) dépendent de
-            votre configuration — nous ne présentons pas une brique comme active
-            si elle ne l&apos;est pas pour votre compte.
+            Nous connectons les outils dont vous avez besoin : Meta, Google,
+            WhatsApp, agendas et CRM, selon votre projet.
           </p>
         </div>
       </section>

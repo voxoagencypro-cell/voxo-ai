@@ -36,8 +36,8 @@ export const sectorLandings: Record<string, SectorLandingConfig> = {
       "Campagnes locales (Meta / Google) orientées prise de rendez-vous atelier",
       "Réponses aux demandes fréquentes : horaires, adresse, types d'intervention",
       "Agent vocal pour accueillir, qualifier (marque, modèle, urgence) et orienter",
-      "Prise de rendez-vous et rappels selon votre agenda (ex. Google Calendar si connecté)",
-      "Fiches demandes / devis et relances dans le CRM ou tableau de bord configuré",
+      "Prise de rendez-vous, rappels et synchronisation avec votre agenda",
+      "Fiches demandes, devis et relances centralisés dans votre CRM ou tableau de bord VOXO AI",
     ],
     examples: [
       "Demande de vidange ou de diagnostic",
@@ -63,7 +63,7 @@ export const sectorLandings: Record<string, SectorLandingConfig> = {
       "Publicité et pages de conversion alignées sur vos biens ou mandats",
       "Messagerie : WhatsApp, Instagram, e-mail — réponses et collecte de critères",
       "Appels : agent vocal pour qualifier budget, secteur, délai",
-      "Organisation des visites et synchronisation agenda selon configuration",
+      "Organisation des visites et synchronisation avec votre agenda",
       "CRM : statuts prospect, visites, relances et historique des échanges",
     ],
     examples: [
@@ -117,7 +117,7 @@ export const sectorLandings: Record<string, SectorLandingConfig> = {
       "Publicité locale (coiffure, coloration, barbier) avec conversion RDV",
       "Messagerie : Instagram, WhatsApp — prestations, tarifs indicatifs, créneaux",
       "Appels manqués — rappel structuré avec prestation souhaitée",
-      "Agenda connecté et rappels SMS / e-mail si configurés",
+      "Agenda connecté et rappels SMS / e-mail automatiques",
       "Fiche cliente, historique prestations et relances (retouches, offres)",
     ],
     examples: [
@@ -144,7 +144,7 @@ export const sectorLandings: Record<string, SectorLandingConfig> = {
       "Campagnes ciblées (soins, forfaits saison) avec landing et suivi leads",
       "Réponses messagerie sur prestations, contre-indications simples, orientations",
       "Agent vocal pour RDV et informations pratiques",
-      "Agenda multi-praticiens selon votre configuration réelle",
+      "Agenda multi-praticiens adapté à votre équipe",
       "CRM : packs, séances restantes, relances personnalisées",
     ],
     examples: [

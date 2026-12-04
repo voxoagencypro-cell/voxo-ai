@@ -23,6 +23,7 @@ import Image from "next/image";
 import { siteInfo } from "@/config/site-info";
 import { VoxoIllustration } from "@/components/voxo-illustration";
 import { JourneyStrip, WorkflowMockup } from "@/components/workflow-mockup";
+import { HomeMarketingFaq } from "@/components/home-marketing-faq";
 import { VoxoContainer } from "@/components/voxo/container";
 import { isSiteInfoFilled } from "@/lib/site-contact";
 import { VOXO_ILLUSTRATIONS } from "@/lib/voxo-marketing-assets";
@@ -89,8 +90,10 @@ function MarketingFinePrint({ children }: { children: React.ReactNode }) {
 export function MarketingHomePage({ locale }: { locale: Locale }) {
   const demoHref = `/${locale}/demo`;
   const showBehindVoxo =
-    isSiteInfoFilled(siteInfo.responsable) &&
-    isSiteInfoFilled(siteInfo.photoEquipe);
+    isSiteInfoFilled(siteInfo.responsable) && isSiteInfoFilled(siteInfo.ville);
+  const behindText = showBehindVoxo
+    ? `VOXO AI est une agence basée à ${siteInfo.ville.trim()}, fondée par ${siteInfo.responsable.trim()}. Nous construisons des systèmes simples qui font gagner des clients et du temps aux PME et aux indépendants : publicité, réponses automatiques, rendez-vous, devis et suivi.`
+    : "";
 
   const accompagnementDescription = (
     <>
@@ -286,54 +289,61 @@ export function MarketingHomePage({ locale }: { locale: Locale }) {
       {showBehindVoxo ? (
         <MarketingSection>
           <SectionIntro title="Qui est derrière VOXO AI" />
-          <div className="grid gap-8 lg:grid-cols-2 lg:items-center lg:gap-12">
-            <div className="max-w-xl">
-              <p className="text-lg font-semibold text-white sm:text-xl">
-                {siteInfo.responsable.trim()}
-              </p>
-              {isSiteInfoFilled(siteInfo.raisonSociale) ? (
-                <p className="mt-2 text-sm leading-7 text-zinc-400">
-                  {siteInfo.raisonSociale.trim()}
-                  {isSiteInfoFilled(siteInfo.ville)
-                    ? ` · ${siteInfo.ville.trim()}`
-                    : null}
-                </p>
-              ) : null}
-            </div>
-            <figure>
-              <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-white/10">
-                <Image
-                  src={siteInfo.photoEquipe.trim()}
-                  alt={siteInfo.responsable.trim()}
-                  fill
-                  className="object-cover"
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                />
-              </div>
-            </figure>
+          <div
+            className={`grid gap-8 lg:items-center lg:gap-12 ${
+              isSiteInfoFilled(siteInfo.photoEquipe)
+                ? "lg:grid-cols-2"
+                : "max-w-3xl"
+            }`}
+          >
+            <p className="text-sm leading-7 text-zinc-300 sm:text-base">
+              {behindText}
+            </p>
+            {isSiteInfoFilled(siteInfo.photoEquipe) ? (
+              <figure>
+                <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-white/10">
+                  <Image
+                    src={siteInfo.photoEquipe.trim()}
+                    alt={siteInfo.responsable.trim()}
+                    fill
+                    className="object-cover"
+                    sizes="(max-width: 1024px) 100vw, 50vw"
+                  />
+                </div>
+              </figure>
+            ) : null}
           </div>
         </MarketingSection>
       ) : null}
+
+      <MarketingSection>
+        <HomeMarketingFaq locale={locale} />
+      </MarketingSection>
 
       <MarketingSection className="border-b-0 pb-24" muted>
         <VoxoContainer className="voxo-card flex flex-col items-start gap-6 p-8 sm:flex-row sm:items-center sm:justify-between sm:p-10">
           <div className="max-w-xl">
             <h2 className="text-xl font-semibold tracking-tight text-white sm:text-2xl">
-              Un système, plusieurs canaux
+              Prêt à ne plus perdre de clients ?
             </h2>
             <p className="mt-2 text-sm leading-7 text-zinc-400 sm:text-base">
-              Messagerie, voix, publicité, agendas et CRM : nous assemblons les
-              briques adaptées à votre métier, sans promesse d&apos;intégration
-              non configurée.
+              Montrez-nous comment vous travaillez aujourd&apos;hui : en une
+              démo, nous vous montrons ce que VOXO AI peut prendre en charge chez
+              vous.
             </p>
           </div>
-          <Button
-            href={`/${locale}/contact`}
-            variant="outline"
-            className="h-11 shrink-0 px-8"
-          >
-            Nous contacter
-          </Button>
+          <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:shrink-0">
+            <Button href={demoHref} className="h-11 px-8">
+              Réserver une démo gratuite
+            </Button>
+            <Button
+              href={`/${locale}/contact`}
+              variant="outline"
+              className="h-11 px-8"
+            >
+              Nous contacter
+            </Button>
+          </div>
         </VoxoContainer>
       </MarketingSection>
     </main>

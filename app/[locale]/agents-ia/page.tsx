@@ -40,7 +40,7 @@ export default async function AgentsIAPage({
             difficulty:
               "Messages WhatsApp, Instagram ou e-mail sans réponse rapide — clients qui passent ailleurs.",
             solution:
-              "Agents sur les canaux que nous configurons pour votre compte, avec réponses aux questions récurrentes et collecte d'informations.",
+              "Un agent IA répond sur WhatsApp, Instagram, Messenger, SMS et e-mail : il traite les questions fréquentes, récolte les informations utiles et transmet la demande à votre équipe.",
             benefit:
               "Délais de réponse réduits et demandes structurées pour votre équipe.",
           },
@@ -49,7 +49,7 @@ export default async function AgentsIAPage({
             difficulty:
               "Appels manqués ou file d'attente saturée, sans trace exploitable pour le commercial.",
             solution:
-              "Agents vocaux (dont Retell lorsque votre compte est configuré) pour accueillir, qualifier et orienter.",
+              "Un agent vocal décroche, comprend la demande, la qualifie et oriente vers la bonne personne, ou prend directement le rendez-vous.",
             benefit:
               "Les appels non décrochés deviennent des demandes suivies plutôt que des opportunités perdues.",
           },
@@ -58,9 +58,9 @@ export default async function AgentsIAPage({
             difficulty:
               "Allers-retours pour fixer un créneau, ou rendez-vous oubliés faute de rappel.",
             solution:
-              "Prise de rendez-vous et synchronisation Google Calendar lorsque l'intégration est activée pour votre projet.",
+              "Le client réserve son créneau en direct, le rendez-vous s'ajoute à votre agenda (Google Calendar, par exemple) et un rappel part automatiquement.",
             benefit:
-              "Agenda plus fiable — les fonctionnalités exactes dépendent de la stack validée avec vous, sans promesse non déployée.",
+              "Un agenda qui se remplit sans allers-retours, et moins de rendez-vous oubliés.",
           },
         ]}
       />

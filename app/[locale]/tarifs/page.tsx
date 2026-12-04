@@ -33,7 +33,7 @@ const pillars = [
     title: "Mise en place du système",
     items: [
       "Configuration des agents messagerie et vocaux",
-      "Connexion agendas, publicité et CRM selon votre stack",
+      "Connexion de vos agendas, campagnes publicitaires et CRM",
       "Tests, formation et ajustements",
     ],
   },

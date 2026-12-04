@@ -31,7 +31,7 @@ export default async function CrmPage({
       locale={locale}
       eyebrow="CRM & AUTOMATISATION"
       title="Centraliser pour ne rien laisser passer"
-      intro="Fiches clients, demandes, échanges, appels et relances — selon les outils que nous connectons à votre système VOXO AI."
+      intro="Fiches clients, demandes, échanges, appels, devis et relances : tout au même endroit, à jour automatiquement."
       illustration="crmVoxo"
       sections={[
         {
@@ -39,12 +39,11 @@ export default async function CrmPage({
           difficulty:
             "L'historique est éclaté entre messagerie, appels et tableurs — personne n'a la vue complète.",
           solution:
-            "Centralisation dans le CRM ou le tableau de bord VOXO AI lorsque vos canaux l'alimentent.",
+            "Chaque message, appel et rendez-vous arrive automatiquement dans votre CRM ou dans le tableau de bord VOXO AI.",
           benefit:
             "Chaque reprise humaine s'appuie sur le même contexte (conversations, statuts, rendez-vous).",
         },
         {
-          id: "devis-factures",
           title: "Relances et tâches",
           difficulty:
             "Devis en attente ou prospects froids faute de relance systématique.",
@@ -54,13 +53,22 @@ export default async function CrmPage({
             "Moins d'oublis et un suivi régulier sans multiplier les outils manuels.",
         },
         {
+          id: "devis-factures",
+          title: "Devis et factures",
+          difficulty:
+            "Des devis envoyés restent sans réponse, des factures sont payées en retard ou jamais relancées.",
+          solution:
+            "Suivi des devis et des factures, avec des relances automatiques jusqu'à la signature ou au paiement.",
+          benefit:
+            "Plus de devis signés, une trésorerie plus régulière, et moins de temps passé à relancer.",
+        },
+        {
           title: "Intégrations",
           difficulty:
             "Votre CRM actuel n'est pas connecté aux nouveaux canaux ou agents IA.",
           solution:
-            "Connexion à votre CRM, à Supabase / dashboard VOXO AI ou webhooks (n8n) lorsque l'URL est configurée dans votre environnement.",
-          benefit:
-            "Un flux de données cohérent — nous n'affichons pas une intégration comme active si elle ne l'est pas chez vous.",
+            "Nous connectons votre CRM actuel à vos nouveaux canaux et agents IA, ou nous vous installons le tableau de bord VOXO AI si vous n'en avez pas.",
+          benefit: "Des données à jour partout, sans double saisie.",
         },
       ]}
     />

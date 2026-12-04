@@ -2,7 +2,9 @@
 
 import Link from "next/link";
 import { FormEvent, useState } from "react";
+import { siteInfo } from "@/config/site-info";
 import { FORM_SECTOR_OPTIONS } from "@/lib/form-sector-options";
+import { isSiteInfoFilled } from "@/lib/site-contact";
 
 type DemoRequestProps = {
   locale: string;
@@ -12,6 +14,10 @@ export function DemoRequest({ locale }: DemoRequestProps) {
   const [sent, setSent] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+
+  const recontactDelay = isSiteInfoFilled(siteInfo.delaiReponse)
+    ? `sous ${siteInfo.delaiReponse.trim()}`
+    : "rapidement";
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -91,13 +97,13 @@ export function DemoRequest({ locale }: DemoRequestProps) {
               <Feature
                 number="02"
                 title="Démo concrète"
-                text="Exemples adaptés à votre secteur et à vos outils (sans promesse d'intégration non configurée)."
+                text="Des exemples adaptés à votre secteur et aux outils que vous utilisez déjà."
               />
 
               <Feature
                 number="03"
                 title="Devis sur mesure"
-                text="Après la démo, proposition d'accompagnement — sans grille tarifaire imposée."
+                text="Après la démo, vous recevez une proposition chiffrée adaptée à vos besoins. Sans engagement."
               />
             </div>
           </div>
@@ -116,8 +122,9 @@ export function DemoRequest({ locale }: DemoRequestProps) {
                   </h2>
 
                   <p className="mt-3 text-gray-400">
-                    Indiquez vos priorités (publicité, messages, appels, CRM).
-                    Nous vous recontactons pour planifier la session.
+                    Indiquez vos priorités (publicité, messages, appels, devis,
+                    CRM). Nous vous recontactons {recontactDelay} pour fixer le
+                    créneau.
                   </p>
                 </div>
 
@@ -208,7 +215,7 @@ export function DemoRequest({ locale }: DemoRequestProps) {
                   >
                     {loading
                       ? "Envoi en cours..."
-                      : "Demander ma démo en direct"}
+                      : "Demander ma démo gratuite"}
                   </button>
 
                   <p className="text-center text-xs text-gray-500">

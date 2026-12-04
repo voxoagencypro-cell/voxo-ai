@@ -65,7 +65,7 @@ export default async function ConsultingIAPage({
           difficulty:
             "Difficile de savoir par où commencer entre acquisition, agents IA, agendas et CRM.",
           solution:
-            "Roadmap par phases, testable et réversible : acquisition, agents, agendas, CRM et automatisations.",
+            "Un plan par étapes : on commence par ce qui rapporte le plus vite, on teste, puis on étend (acquisition, agents IA, agendas, CRM, automatisations).",
           benefit:
             "Avancement maîtrisé, avec des jalons que vous pouvez valider à chaque étape.",
         },
