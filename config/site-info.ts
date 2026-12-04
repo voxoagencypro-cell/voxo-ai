@@ -1,0 +1,16 @@
+export const siteInfo = {
+  email: "",
+  raisonSociale: "",
+  formeJuridique: "",
+  adresse: "",
+  ide: "",
+  responsable: "",
+  ville: "",
+  prixDepart: "",
+  delaiMiseEnPlace: "",
+  delaiReponse: "",
+  casClientResultat: "",
+  casClientCitation: "",
+  photoEquipe: "",
+  telephone: "+41 79 525 13 81",
+} as const;
