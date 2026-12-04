@@ -2,15 +2,14 @@
 
 import {
   ArrowRight,
+  CalendarCheck,
+  FileText,
   Megaphone,
   MessageSquare,
   PhoneCall,
-  CalendarCheck,
-  Users,
   Workflow,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { Reveal } from "@/components/reveal";
 import {
   MarketingCard,
@@ -32,38 +31,38 @@ import type { Locale } from "@/lib/i18n";
 const pains = [
   {
     title: "Pas assez de clients",
-    text: "Campagnes et pages alignées pour générer des demandes exploitables.",
+    text: "Des campagnes Meta et Google qui amènent des demandes concrètes, pas seulement des clics.",
     href: "acquisition-publicite",
     icon: Megaphone,
     highlight: true,
   },
   {
-    title: "Messages et réponses tardives",
-    text: "Agents sur WhatsApp, Instagram, Messenger, SMS et e-mail.",
+    title: "Messages sans réponse",
+    text: "Une réponse immédiate sur WhatsApp, Instagram, Messenger, SMS et e-mail, même en dehors de vos horaires.",
     href: "agents-ia",
     icon: MessageSquare,
   },
   {
     title: "Appels manqués",
-    text: "Accueil vocal, qualification et orientation vers un humain si besoin.",
+    text: "Chaque appel est pris en charge, la demande est notée et les urgences vous sont transmises.",
     href: "agents-ia",
     icon: PhoneCall,
   },
   {
-    title: "Rendez-vous difficiles à organiser",
-    text: "Prise de rendez-vous et rappels selon votre configuration.",
+    title: "Rendez-vous à organiser",
+    text: "Le client choisit son créneau, reçoit un rappel, et votre agenda se remplit sans allers-retours.",
     href: "agents-ia#rendez-vous",
     icon: CalendarCheck,
   },
   {
-    title: "Prospects ou devis oubliés",
-    text: "CRM, statuts et relances pour ne rien laisser passer.",
-    href: "crm-automatisation",
-    icon: Users,
+    title: "Devis et factures qui traînent",
+    text: "Devis relancés, factures suivies, prospects recontactés : plus rien ne tombe entre deux chaises.",
+    href: "crm-automatisation#devis-factures",
+    icon: FileText,
   },
   {
     title: "Trop de tâches répétitives",
-    text: "Automatisations et consulting IA pour prioriser les bons leviers.",
+    text: "On repère ce qui vous fait perdre du temps et on l'automatise, en commençant par ce qui rapporte le plus.",
     href: "consulting-ia",
     icon: Workflow,
   },
@@ -76,8 +75,34 @@ const steps = [
   "Tester, accompagner et améliorer.",
 ];
 
+const heroAudience =
+  "Pour les restaurants, instituts de beauté, garages, artisans, agences immobilières, hôtels et coachs en Suisse.";
+
+function MarketingFinePrint({ children }: { children: React.ReactNode }) {
+  return (
+    <p className="mt-3 text-xs leading-6 text-zinc-500 sm:text-[13px]">
+      {children}
+    </p>
+  );
+}
+
 export function MarketingHomePage({ locale }: { locale: Locale }) {
   const demoHref = `/${locale}/demo`;
+  const showBehindVoxo =
+    isSiteInfoFilled(siteInfo.responsable) &&
+    isSiteInfoFilled(siteInfo.photoEquipe);
+
+  const accompagnementDescription = (
+    <>
+      Quatre étapes claires, sans jargon — de l&apos;analyse à l&apos;amélioration
+      continue.
+      {isSiteInfoFilled(siteInfo.delaiMiseEnPlace) ? (
+        <span className="mt-2 block text-zinc-300">
+          Mise en place en {siteInfo.delaiMiseEnPlace.trim()} en moyenne.
+        </span>
+      ) : null}
+    </>
+  );
 
   return (
     <main className="relative overflow-hidden">
@@ -88,31 +113,25 @@ export function MarketingHomePage({ locale }: { locale: Locale }) {
           className="relative grid gap-10 py-12 sm:py-16 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-14 lg:py-20"
         >
           <Reveal>
-            <MarketingEyebrow>Consulting & systèmes IA</MarketingEyebrow>
-            <Badge className="mt-4">
-              <Megaphone size={14} aria-hidden />
-              Acquisition de clients en priorité
-            </Badge>
+            <MarketingEyebrow>Systèmes IA pour PME et indépendants</MarketingEyebrow>
             <MarketingH1 className="mt-5">
-              Attirez plus de clients. Répondez plus vite. Simplifiez votre
-              organisation.
+              Ne perdez plus un client parce que vous étiez occupé.
             </MarketingH1>
             <MarketingLead>
-              VOXO AI relie publicité, messages, appels, rendez-vous et suivi
-              client dans un même système — pensé pour votre métier.
+              Publicité, messages, appels, rendez-vous, devis et factures : VOXO
+              AI relie tout dans un seul système qui répond, relance et organise
+              pour vous, et qui vous passe la main quand il faut décider.
             </MarketingLead>
+            <MarketingFinePrint>{heroAudience}</MarketingFinePrint>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <Button href={demoHref} className="h-12 px-8">
                 Réserver une démo gratuite
               </Button>
-              <Button
-                href={`/${locale}/acquisition-publicite`}
-                variant="outline"
-                className="h-12 px-8"
-              >
-                Acquisition & publicité
+              <Button href="#parcours" variant="outline" className="h-12 px-8">
+                Voir comment ça marche
               </Button>
             </div>
+            <MarketingFinePrint>Gratuit · Sans engagement</MarketingFinePrint>
           </Reveal>
 
           <Reveal>
@@ -123,8 +142,8 @@ export function MarketingHomePage({ locale }: { locale: Locale }) {
 
       <MarketingSection>
         <SectionIntro
-          title="Vos difficultés, nos leviers"
-          description="Chaque carte mène à une page service : difficulté concrète, solution VOXO et intérêt pour votre entreprise."
+          title="Ce qui vous fait perdre des clients"
+          description="Choisissez ce qui vous coûte le plus aujourd'hui : on vous montre comment le régler."
         />
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
           {pains.map(({ title, text, href, icon: Icon, highlight }) => (
@@ -160,12 +179,12 @@ export function MarketingHomePage({ locale }: { locale: Locale }) {
         </div>
       </MarketingSection>
 
-      <MarketingSection muted>
+      <MarketingSection id="parcours" muted className="scroll-mt-24">
         <SectionIntro
           title="Du premier contact au suivi client, sans silos"
           description="Acquisition, réponses, qualification, rendez-vous et CRM dans un seul parcours — avec reprise humaine quand la décision l'exige."
         />
-        <JourneyStrip />
+        <JourneyStrip finalStep="Devis & suivi" />
         <div className="mt-10 grid gap-8 lg:grid-cols-2 lg:items-center lg:gap-10">
           <div className="voxo-card p-5 sm:p-6">
             <p className="text-sm leading-7 text-zinc-300">
@@ -187,7 +206,7 @@ export function MarketingHomePage({ locale }: { locale: Locale }) {
           <div>
             <SectionIntro
               title="Notre accompagnement"
-              description="Quatre étapes claires, sans jargon — de l'analyse à l'amélioration continue."
+              description={accompagnementDescription}
             />
             <ol className="space-y-3">
               {steps.map((item, i) => (
@@ -238,6 +257,63 @@ export function MarketingHomePage({ locale }: { locale: Locale }) {
           )}
         </div>
       </MarketingSection>
+
+      <MarketingSection muted>
+        <SectionIntro title="Exemple concret : un coach professionnel" />
+        <p className="max-w-3xl text-sm leading-7 text-zinc-300 sm:text-base">
+          Pour un coach professionnel, nous avons automatisé trois moments clés
+          : la prise en charge des prospects qui arrivent en ligne, le suivi
+          après l&apos;appel découverte et la planification des séances en
+          présentiel.
+        </p>
+        {isSiteInfoFilled(siteInfo.casClientResultat) ? (
+          <p className="mt-5 max-w-3xl text-sm font-medium text-zinc-200 sm:text-base">
+            Résultat : {siteInfo.casClientResultat.trim()}
+          </p>
+        ) : null}
+        {isSiteInfoFilled(siteInfo.casClientCitation) ? (
+          <blockquote className="mt-5 max-w-3xl border-l-2 border-brand-400/40 pl-4 text-sm italic leading-7 text-zinc-400 sm:text-base">
+            {siteInfo.casClientCitation.trim()}
+          </blockquote>
+        ) : null}
+        <div className="mt-8">
+          <Button href={demoHref} className="h-11 px-7">
+            Réserver une démo gratuite
+          </Button>
+        </div>
+      </MarketingSection>
+
+      {showBehindVoxo ? (
+        <MarketingSection>
+          <SectionIntro title="Qui est derrière VOXO AI" />
+          <div className="grid gap-8 lg:grid-cols-2 lg:items-center lg:gap-12">
+            <div className="max-w-xl">
+              <p className="text-lg font-semibold text-white sm:text-xl">
+                {siteInfo.responsable.trim()}
+              </p>
+              {isSiteInfoFilled(siteInfo.raisonSociale) ? (
+                <p className="mt-2 text-sm leading-7 text-zinc-400">
+                  {siteInfo.raisonSociale.trim()}
+                  {isSiteInfoFilled(siteInfo.ville)
+                    ? ` · ${siteInfo.ville.trim()}`
+                    : null}
+                </p>
+              ) : null}
+            </div>
+            <figure>
+              <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-white/10">
+                <Image
+                  src={siteInfo.photoEquipe.trim()}
+                  alt={siteInfo.responsable.trim()}
+                  fill
+                  className="object-cover"
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                />
+              </div>
+            </figure>
+          </div>
+        </MarketingSection>
+      ) : null}
 
       <MarketingSection className="border-b-0 pb-24" muted>
         <VoxoContainer className="voxo-card flex flex-col items-start gap-6 p-8 sm:flex-row sm:items-center sm:justify-between sm:p-10">

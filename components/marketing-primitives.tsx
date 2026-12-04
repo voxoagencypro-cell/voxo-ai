@@ -84,14 +84,17 @@ export function MarketingSection({
   className,
   muted = false,
   wide = false,
+  id,
 }: {
   children: React.ReactNode;
   className?: string;
   muted?: boolean;
   wide?: boolean;
+  id?: string;
 }) {
   return (
     <section
+      id={id}
       className={cn(
         "border-b border-white/[0.07] py-16 sm:py-20 lg:py-24",
         muted && "bg-white/[0.015]",

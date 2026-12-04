@@ -44,6 +44,7 @@ export default async function CrmPage({
             "Chaque reprise humaine s'appuie sur le même contexte (conversations, statuts, rendez-vous).",
         },
         {
+          id: "devis-factures",
           title: "Relances et tâches",
           difficulty:
             "Devis en attente ou prospects froids faute de relance systématique.",

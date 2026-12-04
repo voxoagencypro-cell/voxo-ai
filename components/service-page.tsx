@@ -14,6 +14,7 @@ export type ServiceSection = {
   difficulty: string;
   solution: string;
   benefit: string;
+  id?: string;
 };
 
 export function ServicePage({
@@ -68,7 +69,8 @@ export function ServicePage({
         {sections.map((section) => (
           <article
             key={section.title}
-            className="voxo-card p-5 sm:p-7"
+            id={section.id}
+            className="voxo-card scroll-mt-28 p-5 sm:p-7"
           >
             <h2 className="text-lg font-semibold text-white sm:text-xl">
               {section.title}

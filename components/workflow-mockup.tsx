@@ -96,14 +96,18 @@ function MockCard({
 }
 
 /** Bandeau horizontal du parcours (accueil). */
-export function JourneyStrip() {
+export function JourneyStrip({
+  finalStep = "CRM",
+}: {
+  finalStep?: string;
+} = {}) {
   const steps = [
     "Acquisition",
     "Demande",
     "Réponse",
     "Qualification",
     "Rendez-vous",
-    "CRM",
+    finalStep,
   ];
 
   return (
