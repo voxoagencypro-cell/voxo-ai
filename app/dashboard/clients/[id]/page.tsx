@@ -212,20 +212,20 @@ export default async function ClientDetailsPage({
     client.email || "E-mail non renseigné";
 
   return (
-    <div className="flex min-h-screen bg-[#070B18] text-white">
+    <div className="flex min-h-screen vxd-app text-white">
       <Sidebar />
 
       <main className="min-w-0 flex-1 p-8">
         <Link
           href="/dashboard/clients"
-          className="inline-flex text-sm font-semibold text-blue-400 transition hover:text-blue-300"
+          className="inline-flex text-sm font-semibold text-[#7FD0FF] transition hover:text-[#A9DEFF]"
         >
           ← Retour aux clients
         </Link>
 
         <div className="mt-8 flex flex-col justify-between gap-6 lg:flex-row lg:items-start">
           <div>
-            <p className="text-sm font-medium text-blue-400">
+            <p className="text-sm font-medium text-[#7FD0FF]">
               Fiche client
             </p>
 
@@ -233,7 +233,7 @@ export default async function ClientDetailsPage({
               {clientName}
             </h1>
 
-            <p className="mt-3 text-lg text-slate-400">
+            <p className="mt-3 text-lg text-[#B4C2F3]">
               {companyName}
             </p>
           </div>
@@ -270,7 +270,7 @@ export default async function ClientDetailsPage({
           />
         </div>
 
-        <section className="mt-6 rounded-3xl border border-white/10 bg-[#111827] p-6">
+        <section className="mt-6 rounded-3xl border border-white/10 vxd-card p-6">
           <h2 className="text-xl font-bold">
             Informations du client
           </h2>
@@ -298,18 +298,18 @@ export default async function ClientDetailsPage({
           </div>
         </section>
 
-        <section className="mt-6 overflow-hidden rounded-3xl border border-white/10 bg-[#111827]">
+        <section className="mt-6 overflow-hidden rounded-3xl border border-white/10 vxd-card">
           <div className="border-b border-white/10 px-6 py-5">
             <h2 className="text-xl font-bold">
               Historique des appels
             </h2>
 
-            <p className="mt-2 text-sm text-slate-500">
+            <p className="mt-2 text-sm text-[#93A5E8]">
               Tous les appels Retell AI liés à ce client.
             </p>
           </div>
 
-          <div className="hidden grid-cols-[1fr_1fr_.8fr_.8fr_.8fr] gap-4 border-b border-white/10 px-6 py-4 text-sm font-semibold text-slate-400 lg:grid">
+          <div className="hidden grid-cols-[1fr_1fr_.8fr_.8fr_.8fr] gap-4 border-b border-white/10 px-6 py-4 text-sm font-semibold text-[#B4C2F3] lg:grid">
             <span>Date</span>
             <span>Direction</span>
             <span>Durée</span>
@@ -342,7 +342,7 @@ export default async function ClientDetailsPage({
                 />
 
                 <div>
-                  <p className="mb-1 text-xs text-slate-500 lg:hidden">
+                  <p className="mb-1 text-xs text-[#93A5E8] lg:hidden">
                     Statut
                   </p>
 
@@ -361,7 +361,7 @@ export default async function ClientDetailsPage({
 
                 {call.summary && (
                   <div className="lg:col-span-5">
-                    <p className="line-clamp-2 text-sm leading-6 text-slate-500">
+                    <p className="line-clamp-2 text-sm leading-6 text-[#93A5E8]">
                       {call.summary}
                     </p>
                   </div>
@@ -369,24 +369,24 @@ export default async function ClientDetailsPage({
               </Link>
             ))
           ) : (
-            <div className="px-6 py-14 text-center text-slate-500">
+            <div className="px-6 py-14 text-center text-[#93A5E8]">
               Aucun appel enregistré pour ce client.
             </div>
           )}
         </section>
 
-        <section className="mt-6 overflow-hidden rounded-3xl border border-white/10 bg-[#111827]">
+        <section className="mt-6 overflow-hidden rounded-3xl border border-white/10 vxd-card">
           <div className="border-b border-white/10 px-6 py-5">
             <h2 className="text-xl font-bold">
               Rendez-vous
             </h2>
 
-            <p className="mt-2 text-sm text-slate-500">
+            <p className="mt-2 text-sm text-[#93A5E8]">
               Rendez-vous enregistrés pour ce client.
             </p>
           </div>
 
-          <div className="hidden grid-cols-[1fr_1.2fr_1fr_.8fr] gap-4 border-b border-white/10 px-6 py-4 text-sm font-semibold text-slate-400 lg:grid">
+          <div className="hidden grid-cols-[1fr_1.2fr_1fr_.8fr] gap-4 border-b border-white/10 px-6 py-4 text-sm font-semibold text-[#B4C2F3] lg:grid">
             <span>Date</span>
             <span>Service</span>
             <span>Employé</span>
@@ -423,7 +423,7 @@ export default async function ClientDetailsPage({
                 />
 
                 <div>
-                  <p className="mb-1 text-xs text-slate-500 lg:hidden">
+                  <p className="mb-1 text-xs text-[#93A5E8] lg:hidden">
                     Statut
                   </p>
 
@@ -434,7 +434,7 @@ export default async function ClientDetailsPage({
 
                 {appointment.notes && (
                   <div className="lg:col-span-4">
-                    <p className="text-sm leading-6 text-slate-500">
+                    <p className="text-sm leading-6 text-[#93A5E8]">
                       {appointment.notes}
                     </p>
                   </div>
@@ -442,7 +442,7 @@ export default async function ClientDetailsPage({
               </div>
             ))
           ) : (
-            <div className="px-6 py-14 text-center text-slate-500">
+            <div className="px-6 py-14 text-center text-[#93A5E8]">
               Aucun rendez-vous enregistré pour ce client.
             </div>
           )}
@@ -466,8 +466,8 @@ function StatCard({
   small = false,
 }: StatCardProps) {
   return (
-    <div className="rounded-2xl border border-white/10 bg-[#111827] p-5">
-      <p className="text-sm text-slate-400">
+    <div className="rounded-2xl border border-white/10 vxd-card p-5">
+      <p className="text-sm text-[#B4C2F3]">
         {label}
       </p>
 
@@ -479,7 +479,7 @@ function StatCard({
         {value}
       </p>
 
-      <p className="mt-2 text-sm text-slate-500">
+      <p className="mt-2 text-sm text-[#93A5E8]">
         {description}
       </p>
     </div>
@@ -497,7 +497,7 @@ function InfoItem({
 }: InfoItemProps) {
   return (
     <div className="rounded-2xl border border-white/[.07] bg-black/10 p-4">
-      <p className="text-sm text-slate-500">
+      <p className="text-sm text-[#93A5E8]">
         {label}
       </p>
 
@@ -519,11 +519,11 @@ function HistoryItem({
 }: HistoryItemProps) {
   return (
     <div>
-      <p className="mb-1 text-xs text-slate-500 lg:hidden">
+      <p className="mb-1 text-xs text-[#93A5E8] lg:hidden">
         {mobileLabel}
       </p>
 
-      <p className="text-slate-300">
+      <p className="text-[#D3DCFA]">
         {value}
       </p>
     </div>
@@ -554,7 +554,7 @@ function StatusBadge({
         : normalizedStatus === "failed" ||
             normalizedStatus === "cancelled"
           ? "border-red-400/20 bg-red-400/10 text-red-300"
-          : "border-blue-400/20 bg-blue-400/10 text-blue-300";
+          : "border-blue-400/20 bg-blue-400/10 text-[#A9DEFF]";
 
   return (
     <span

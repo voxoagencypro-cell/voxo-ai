@@ -148,13 +148,13 @@ export default async function AgentsPage() {
   const recentCalls = calls.slice(0, 6);
 
   return (
-    <div className="flex min-h-screen bg-[#070B18] text-white">
+    <div className="flex min-h-screen vxd-app text-white">
       <Sidebar />
 
       <main className="min-w-0 flex-1 p-8">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div>
-            <p className="text-sm font-medium text-blue-400">
+            <p className="text-sm font-medium text-[#7FD0FF]">
               Intelligence artificielle
             </p>
 
@@ -162,7 +162,7 @@ export default async function AgentsPage() {
               Agents IA
             </h1>
 
-            <p className="mt-3 text-slate-400">
+            <p className="mt-3 text-[#B4C2F3]">
               Suivez l’activité et les performances de votre
               réceptionniste IA.
             </p>
@@ -174,10 +174,10 @@ export default async function AgentsPage() {
           </span>
         </div>
 
-        <section className="mt-10 rounded-3xl border border-white/10 bg-[#111827] p-6">
+        <section className="mt-10 rounded-3xl border border-white/10 vxd-card p-6">
           <div className="flex flex-col justify-between gap-6 xl:flex-row xl:items-center">
             <div className="flex items-center gap-5">
-              <div className="grid h-16 w-16 place-items-center rounded-2xl bg-blue-500/15 text-2xl font-bold text-blue-300">
+              <div className="grid h-16 w-16 place-items-center rounded-2xl bg-blue-500/15 text-2xl font-bold text-[#A9DEFF]">
                 E
               </div>
 
@@ -186,18 +186,18 @@ export default async function AgentsPage() {
                   Emma IA
                 </h2>
 
-                <p className="mt-1 text-slate-400">
+                <p className="mt-1 text-[#B4C2F3]">
                   Réceptionniste téléphonique VOXO AI
                 </p>
               </div>
             </div>
 
             <div className="flex flex-wrap gap-3">
-              <span className="rounded-xl border border-white/10 bg-white/[.04] px-4 py-2 text-sm text-slate-300">
+              <span className="rounded-xl border border-white/10 bg-white/[.04] px-4 py-2 text-sm text-[#D3DCFA]">
                 Français
               </span>
 
-              <span className="rounded-xl border border-white/10 bg-white/[.04] px-4 py-2 text-sm text-slate-300">
+              <span className="rounded-xl border border-white/10 bg-white/[.04] px-4 py-2 text-sm text-[#D3DCFA]">
                 Retell AI
               </span>
 
@@ -235,12 +235,12 @@ export default async function AgentsPage() {
         </div>
 
         <div className="mt-6 grid gap-6 xl:grid-cols-[1fr_1.5fr]">
-          <section className="rounded-3xl border border-white/10 bg-[#111827] p-6">
+          <section className="rounded-3xl border border-white/10 vxd-card p-6">
             <h2 className="text-xl font-bold">
               Configuration
             </h2>
 
-            <p className="mt-2 text-sm text-slate-500">
+            <p className="mt-2 text-sm text-[#93A5E8]">
               État actuel des connexions de l’agent.
             </p>
 
@@ -279,21 +279,21 @@ export default async function AgentsPage() {
             </div>
           </section>
 
-          <section className="overflow-hidden rounded-3xl border border-white/10 bg-[#111827]">
+          <section className="overflow-hidden rounded-3xl border border-white/10 vxd-card">
             <div className="flex flex-col justify-between gap-4 border-b border-white/10 px-6 py-5 sm:flex-row sm:items-center">
               <div>
                 <h2 className="text-xl font-bold">
                   Activité récente
                 </h2>
 
-                <p className="mt-2 text-sm text-slate-500">
+                <p className="mt-2 text-sm text-[#93A5E8]">
                   Derniers appels traités par Emma.
                 </p>
               </div>
 
               <Link
                 href="/dashboard/appels"
-                className="text-sm font-semibold text-blue-400 transition hover:text-blue-300"
+                className="text-sm font-semibold text-[#7FD0FF] transition hover:text-[#A9DEFF]"
               >
                 Voir tous les appels →
               </Link>
@@ -322,27 +322,27 @@ export default async function AgentsPage() {
                         {clientName}
                       </p>
 
-                      <p className="mt-1 text-sm text-slate-500">
+                      <p className="mt-1 text-sm text-[#93A5E8]">
                         {companyName}
                       </p>
                     </div>
 
                     <div>
-                      <p className="text-sm text-slate-500">
+                      <p className="text-sm text-[#93A5E8]">
                         Service
                       </p>
 
-                      <p className="mt-1 text-slate-300">
+                      <p className="mt-1 text-[#D3DCFA]">
                         {call.service_name || "Non renseigné"}
                       </p>
                     </div>
 
                     <div>
-                      <p className="text-sm text-slate-500">
+                      <p className="text-sm text-[#93A5E8]">
                         Rendez-vous
                       </p>
 
-                      <p className="mt-1 text-slate-300">
+                      <p className="mt-1 text-[#D3DCFA]">
                         {formatDateTime(call.start_at)}
                       </p>
                     </div>
@@ -354,7 +354,7 @@ export default async function AgentsPage() {
                 );
               })
             ) : (
-              <div className="px-6 py-16 text-center text-slate-500">
+              <div className="px-6 py-16 text-center text-[#93A5E8]">
                 Aucun appel enregistré.
               </div>
             )}
@@ -377,8 +377,8 @@ function StatCard({
   description,
 }: StatCardProps) {
   return (
-    <div className="rounded-2xl border border-white/10 bg-[#111827] p-5">
-      <p className="text-sm text-slate-400">
+    <div className="rounded-2xl border border-white/10 vxd-card p-5">
+      <p className="text-sm text-[#B4C2F3]">
         {label}
       </p>
 
@@ -386,7 +386,7 @@ function StatCard({
         {value}
       </p>
 
-      <p className="mt-2 text-sm text-slate-500">
+      <p className="mt-2 text-sm text-[#93A5E8]">
         {description}
       </p>
     </div>
@@ -413,7 +413,7 @@ function ConnectionItem({
           {label}
         </p>
 
-        <p className="mt-1 text-sm text-slate-500">
+        <p className="mt-1 text-sm text-[#93A5E8]">
           {description}
         </p>
       </div>

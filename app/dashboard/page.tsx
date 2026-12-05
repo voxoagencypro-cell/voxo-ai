@@ -22,7 +22,7 @@ export default async function DashboardPage() {
   ).size;
 
   return (
-    <div className="flex min-h-screen bg-[#070B18] text-white">
+    <div className="flex min-h-screen vxd-app text-white">
       <RealtimeRefresh />
 
       <Sidebar />

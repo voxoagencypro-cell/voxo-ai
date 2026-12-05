@@ -1,20 +1,23 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
+import { VOXO_BRAND } from "@/lib/brand-assets";
+import { DashIcon, type DashIconName } from "./dash-icons";
 
-const menuItems = [
-  { label: "Dashboard", href: "/dashboard" },
-  { label: "Appels", href: "/dashboard/appels" },
-  { label: "Rendez-vous", href: "/dashboard/rendez-vous" },
-  { label: "Calendrier", href: "/dashboard/calendrier" },
-  { label: "Clients", href: "/dashboard/clients" },
-  { label: "Agents IA", href: "/dashboard/agents" },
-  { label: "Statistiques", href: "/dashboard/statistiques" },
-  { label: "Notifications", href: "/dashboard/notifications" },
-  { label: "Paramètres", href: "/dashboard/parametres" },
+const menuItems: { label: string; href: string; icon: DashIconName }[] = [
+  { label: "Dashboard", href: "/dashboard", icon: "home" },
+  { label: "Appels", href: "/dashboard/appels", icon: "phone" },
+  { label: "Rendez-vous", href: "/dashboard/rendez-vous", icon: "calendar" },
+  { label: "Calendrier", href: "/dashboard/calendrier", icon: "grid" },
+  { label: "Clients", href: "/dashboard/clients", icon: "users" },
+  { label: "Agents IA", href: "/dashboard/agents", icon: "bot" },
+  { label: "Statistiques", href: "/dashboard/statistiques", icon: "chart" },
+  { label: "Notifications", href: "/dashboard/notifications", icon: "bell" },
+  { label: "Paramètres", href: "/dashboard/parametres", icon: "settings" },
 ];
 
 export default function Sidebar() {
@@ -139,20 +142,25 @@ export default function Sidebar() {
   }
 
   return (
-    <aside className="flex min-h-screen w-72 shrink-0 flex-col border-r border-white/10 bg-[#050914] p-6 text-white">
+    <aside className="vxd-sidebar flex min-h-screen w-72 shrink-0 flex-col p-6 text-white">
       <div className="mb-8">
-        <Link href="/dashboard">
-          <h1 className="text-3xl font-bold">
-            VOXO AI
-          </h1>
+        <Link href="/dashboard" className="block" aria-label="VOXO AI, tableau de bord">
+          <Image
+            src={VOXO_BRAND.logoFull.src}
+            alt={VOXO_BRAND.logoFull.alt}
+            width={VOXO_BRAND.logoFull.width}
+            height={VOXO_BRAND.logoFull.height}
+            className="h-9 w-auto"
+            priority
+          />
 
-          <p className="mt-1 text-sm text-slate-500">
-            Dashboard
+          <p className="mt-3 text-xs font-semibold uppercase tracking-[.16em] text-[#93A5E8]">
+            Espace client
           </p>
         </Link>
       </div>
 
-      <nav className="space-y-2">
+      <nav className="space-y-1.5">
         {menuItems.map((item) => {
           const active = isActive(item.href);
 
@@ -160,13 +168,11 @@ export default function Sidebar() {
             <Link
               key={item.href}
               href={item.href}
-              className={`block rounded-xl px-4 py-3 text-sm font-medium transition ${
-                active
-                  ? "bg-blue-600 text-white shadow-[0_12px_30px_rgba(37,99,235,.25)]"
-                  : "text-slate-400 hover:bg-white/5 hover:text-white"
-              }`}
+              className={`vxd-nav-item${active ? " vxd-nav-item--active" : ""}`}
+              aria-current={active ? "page" : undefined}
             >
-              {item.label}
+              <DashIcon name={item.icon} />
+              <span>{item.label}</span>
             </Link>
           );
         })}
@@ -175,35 +181,29 @@ export default function Sidebar() {
           <>
             <div className="my-4 border-t border-white/10" />
 
-            <p className="px-4 pb-1 text-xs font-semibold uppercase tracking-[.16em] text-blue-400">
+            <p className="px-4 pb-1 text-xs font-semibold uppercase tracking-[.16em] text-[#7FD0FF]">
               Admin VOXO
             </p>
 
             <Link
               href="/dashboard/demandes-demo"
-              className={`block rounded-xl px-4 py-3 text-sm font-medium transition ${
-                isActive("/dashboard/demandes-demo")
-                  ? "bg-blue-600 text-white shadow-[0_12px_30px_rgba(37,99,235,.25)]"
-                  : "text-slate-400 hover:bg-white/5 hover:text-white"
+              className={`vxd-nav-item${
+                isActive("/dashboard/demandes-demo") ? " vxd-nav-item--active" : ""
               }`}
+              aria-current={isActive("/dashboard/demandes-demo") ? "page" : undefined}
             >
-              <div className="flex items-center justify-between gap-3">
-                <span>Demandes entrantes</span>
+              <DashIcon name="inbox" />
+              <span className="flex-1">Demandes entrantes</span>
 
-                {demoCount > 0 && (
-                  <span className="inline-flex min-w-6 items-center justify-center rounded-full bg-red-500 px-2 py-0.5 text-xs font-bold text-white">
-                    {demoCount}
-                  </span>
-                )}
-              </div>
+              {demoCount > 0 && <span className="vxd-badge">{demoCount}</span>}
             </Link>
           </>
         )}
       </nav>
 
       <div className="mt-auto pt-10">
-        <div className="rounded-xl border border-white/10 bg-white/[.03] p-4">
-          <p className="text-xs font-semibold uppercase tracking-[.16em] text-blue-400">
+        <div className="vxd-agent-card">
+          <p className="text-xs font-semibold uppercase tracking-[.16em] text-[#7FD0FF]">
             Agent IA
           </p>
 
@@ -218,7 +218,7 @@ export default function Sidebar() {
                 Emma
               </p>
 
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-[#93A5E8]">
                 En ligne
               </p>
             </div>
@@ -229,7 +229,7 @@ export default function Sidebar() {
           type="button"
           onClick={handleLogout}
           disabled={loggingOut}
-          className="mt-4 w-full rounded-xl border border-red-400/15 bg-red-400/[.06] px-4 py-3 text-sm font-semibold text-red-300 transition hover:bg-red-400/10 disabled:cursor-not-allowed disabled:opacity-50"
+          className="vxd-logout"
         >
           {loggingOut
             ? "Déconnexion..."

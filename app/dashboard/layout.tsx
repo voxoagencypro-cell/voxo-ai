@@ -1,5 +1,7 @@
 import { redirect } from "next/navigation";
 import { getVerifiedUser } from "@/lib/dashboard-auth";
+import { homeV2Sora } from "@/components/home-v2/sora-font";
+import "./dashboard-v2.css";
 
 export const dynamic = "force-dynamic";
 
@@ -14,5 +16,5 @@ export default async function DashboardLayout({
     redirect("/login");
   }
 
-  return <>{children}</>;
+  return <div className={homeV2Sora.className}>{children}</div>;
 }

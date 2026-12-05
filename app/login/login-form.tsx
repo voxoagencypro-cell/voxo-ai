@@ -2,6 +2,8 @@
 
 import { FormEvent, useEffect, useMemo, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
+import Image from "next/image";
+import { VOXO_BRAND } from "@/lib/brand-assets";
 import { createClient } from "@/lib/supabase/client";
 import {
   logAuthError,
@@ -136,12 +138,21 @@ export default function LoginForm() {
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-[#070B18] px-6 py-12 text-white">
-      <div className="w-full max-w-md">
-        <div className="mb-8 text-center">
-          <h1 className="text-4xl font-bold">VOXO AI</h1>
+    <main className="vxd-login flex min-h-screen items-center justify-center px-6 py-12 text-white">
+      <div className="vxd-login-orbit" aria-hidden="true" />
+      <div className="relative w-full max-w-md">
+        <div className="mb-8 flex flex-col items-center text-center">
+          <h1 className="sr-only">VOXO AI · Espace client</h1>
+          <Image
+            src={VOXO_BRAND.logoFull.src}
+            alt={VOXO_BRAND.logoFull.alt}
+            width={VOXO_BRAND.logoFull.width}
+            height={VOXO_BRAND.logoFull.height}
+            className="h-11 w-auto drop-shadow-[0_2px_8px_rgba(0,8,70,0.35)]"
+            priority
+          />
 
-          <p className="mt-3 text-slate-400">
+          <p className="mt-4 text-white/85">
             {mode === "forgot"
               ? "Réinitialisation du mot de passe administrateur."
               : mode === "update-password"
@@ -150,13 +161,13 @@ export default function LoginForm() {
           </p>
         </div>
 
-        <section className="rounded-3xl border border-white/10 bg-[#111827] p-8 shadow-2xl">
+        <section className="vxd-login-card">
           {mode === "login" && (
             <form onSubmit={handleLogin} className="space-y-6">
               <EmailField email={email} setEmail={setEmail} />
 
               <label className="block">
-                <span className="text-sm font-medium text-slate-300">
+                <span className="text-sm font-semibold text-[#0B1440]">
                   Mot de passe
                 </span>
                 <input
@@ -179,7 +190,7 @@ export default function LoginForm() {
               <button
                 type="button"
                 onClick={() => switchMode("forgot")}
-                className="w-full text-center text-sm text-blue-400 transition hover:text-blue-300"
+                className="w-full text-center text-sm font-semibold text-[#0026FC] transition hover:text-[#001A9E]"
               >
                 Mot de passe oublié
               </button>
@@ -190,7 +201,7 @@ export default function LoginForm() {
             <form onSubmit={handleForgotPassword} className="space-y-6">
               <EmailField email={email} setEmail={setEmail} />
 
-              <p className="text-sm leading-6 text-slate-400">
+              <p className="text-sm leading-6 text-[#5B6585]">
                 Nous enverrons un lien sécurisé Supabase à l&apos;adresse
                 indiquée. Aucun mot de passe n&apos;est modifié sans ce lien.
               </p>
@@ -204,7 +215,7 @@ export default function LoginForm() {
               <button
                 type="button"
                 onClick={() => switchMode("login")}
-                className="w-full text-center text-sm text-slate-400 transition hover:text-slate-200"
+                className="w-full text-center text-sm font-semibold text-[#5B6585] transition hover:text-[#0B1440]"
               >
                 Retour à la connexion
               </button>
@@ -214,7 +225,7 @@ export default function LoginForm() {
           {mode === "update-password" && (
             <form onSubmit={handleUpdatePassword} className="space-y-6">
               <label className="block">
-                <span className="text-sm font-medium text-slate-300">
+                <span className="text-sm font-semibold text-[#0B1440]">
                   Nouveau mot de passe
                 </span>
                 <input
@@ -229,7 +240,7 @@ export default function LoginForm() {
               </label>
 
               <label className="block">
-                <span className="text-sm font-medium text-slate-300">
+                <span className="text-sm font-semibold text-[#0B1440]">
                   Confirmer le mot de passe
                 </span>
                 <input
@@ -252,7 +263,7 @@ export default function LoginForm() {
           )}
         </section>
 
-        <p className="mt-6 text-center text-sm text-slate-600">
+        <p className="mt-6 text-center text-sm text-white/75">
           Accès réservé aux administrateurs VOXO AI.
         </p>
       </div>
@@ -269,12 +280,12 @@ function EmailField({
 }) {
   return (
     <label className="block">
-      <span className="text-sm font-medium text-slate-300">Adresse e-mail</span>
+      <span className="text-sm font-semibold text-[#0B1440]">Adresse e-mail</span>
       <input
         type="email"
         value={email}
         onChange={(event) => setEmail(event.target.value)}
-        placeholder="voxo.agencypro@gmail.com"
+        placeholder="vous@entreprise.ch"
         autoComplete="email"
         required
         className={inputClass}
@@ -287,12 +298,12 @@ function Messages({ error, info }: { error: string; info: string }) {
   return (
     <>
       {error && (
-        <div className="rounded-xl border border-red-400/20 bg-red-400/10 px-4 py-3 text-sm text-red-300">
+        <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
           {error}
         </div>
       )}
       {info && (
-        <div className="rounded-xl border border-emerald-400/20 bg-emerald-400/10 px-4 py-3 text-sm text-emerald-200">
+        <div className="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">
           {info}
         </div>
       )}
@@ -300,8 +311,6 @@ function Messages({ error, info }: { error: string; info: string }) {
   );
 }
 
-const inputClass =
-  "mt-2 w-full rounded-xl border border-white/10 bg-black/20 px-4 py-3 text-white outline-none transition placeholder:text-slate-600 focus:border-blue-500";
+const inputClass = "vxd-login-input";
 
-const buttonClass =
-  "w-full rounded-xl bg-blue-600 px-5 py-3 font-semibold text-white transition hover:bg-blue-500 disabled:cursor-not-allowed disabled:opacity-60";
+const buttonClass = "vxd-login-button";

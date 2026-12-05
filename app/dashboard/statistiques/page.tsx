@@ -183,13 +183,13 @@ export default async function StatisticsPage() {
   );
 
   return (
-    <div className="flex min-h-screen bg-[#070B18] text-white">
+    <div className="flex min-h-screen vxd-app text-white">
       <Sidebar />
 
       <main className="min-w-0 flex-1 p-8">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div>
-            <p className="text-sm font-medium text-blue-400">
+            <p className="text-sm font-medium text-[#7FD0FF]">
               Analyse
             </p>
 
@@ -197,7 +197,7 @@ export default async function StatisticsPage() {
               Statistiques
             </h1>
 
-            <p className="mt-3 text-slate-400">
+            <p className="mt-3 text-[#B4C2F3]">
               Analysez les performances de VOXO AI,
               les appels et les rendez-vous.
             </p>
@@ -205,7 +205,7 @@ export default async function StatisticsPage() {
 
           <Link
             href="/dashboard/appels"
-            className="inline-flex w-fit rounded-xl border border-white/10 bg-white/[.04] px-5 py-3 text-sm font-semibold text-slate-300 transition hover:bg-white/[.08] hover:text-white"
+            className="inline-flex w-fit rounded-xl border border-white/10 bg-white/[.04] px-5 py-3 text-sm font-semibold text-[#D3DCFA] transition hover:bg-white/[.08] hover:text-white"
           >
             Voir tous les appels
           </Link>
@@ -248,23 +248,23 @@ export default async function StatisticsPage() {
         </div>
 
         <div className="mt-6 grid gap-6 xl:grid-cols-[1.6fr_1fr]">
-          <section className="rounded-3xl border border-white/10 bg-[#111827] p-6">
+          <section className="rounded-3xl border border-white/10 vxd-card p-6">
             <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
               <div>
                 <h2 className="text-xl font-bold">
                   Activité des 7 derniers jours
                 </h2>
 
-                <p className="mt-2 text-sm text-slate-500">
+                <p className="mt-2 text-sm text-[#93A5E8]">
                   Appels et rendez-vous enregistrés
                   chaque jour.
                 </p>
               </div>
 
-              <div className="flex items-center gap-4 text-xs text-slate-400">
+              <div className="flex items-center gap-4 text-xs text-[#B4C2F3]">
                 <LegendItem
                   label="Appels"
-                  className="bg-blue-500"
+                  className="bg-[#1C4BFF]"
                 />
 
                 <LegendItem
@@ -304,7 +304,7 @@ export default async function StatisticsPage() {
                       <div className="flex h-64 items-end gap-2">
                         <div
                           title={`${day.calls} appel(s)`}
-                          className="w-5 rounded-t-lg bg-blue-500 transition hover:opacity-80"
+                          className="w-5 rounded-t-lg bg-[#1C4BFF] transition hover:opacity-80"
                           style={{
                             height: `${callHeight}px`,
                           }}
@@ -323,7 +323,7 @@ export default async function StatisticsPage() {
                         {day.label}
                       </p>
 
-                      <p className="mt-1 text-xs text-slate-500">
+                      <p className="mt-1 text-xs text-[#93A5E8]">
                         {day.calls} appel
                         {day.calls > 1 ? "s" : ""}
                       </p>
@@ -334,12 +334,12 @@ export default async function StatisticsPage() {
             </div>
           </section>
 
-          <section className="rounded-3xl border border-white/10 bg-[#111827] p-6">
+          <section className="rounded-3xl border border-white/10 vxd-card p-6">
             <h2 className="text-xl font-bold">
               Services les plus demandés
             </h2>
 
-            <p className="mt-2 text-sm text-slate-500">
+            <p className="mt-2 text-sm text-[#93A5E8]">
               Classement selon les rendez-vous
               enregistrés.
             </p>
@@ -366,7 +366,7 @@ export default async function StatisticsPage() {
                               {service.name}
                             </p>
 
-                            <p className="mt-1 text-xs text-slate-500">
+                            <p className="mt-1 text-xs text-[#93A5E8]">
                               {service.count} demande
                               {service.count > 1
                                 ? "s"
@@ -374,14 +374,14 @@ export default async function StatisticsPage() {
                             </p>
                           </div>
 
-                          <span className="text-sm font-semibold text-blue-300">
+                          <span className="text-sm font-semibold text-[#A9DEFF]">
                             {percentage} %
                           </span>
                         </div>
 
                         <div className="mt-3 h-2 overflow-hidden rounded-full bg-white/[.06]">
                           <div
-                            className="h-full rounded-full bg-blue-500"
+                            className="h-full rounded-full bg-[#1C4BFF]"
                             style={{
                               width: `${percentage}%`,
                             }}
@@ -392,7 +392,7 @@ export default async function StatisticsPage() {
                   },
                 )
               ) : (
-                <p className="py-10 text-center text-slate-500">
+                <p className="py-10 text-center text-[#93A5E8]">
                   Aucun service enregistré.
                 </p>
               )}
@@ -446,8 +446,8 @@ function StatCard({
   description,
 }: StatCardProps) {
   return (
-    <div className="rounded-2xl border border-white/10 bg-[#111827] p-5">
-      <p className="text-sm text-slate-400">
+    <div className="rounded-2xl border border-white/10 vxd-card p-5">
+      <p className="text-sm text-[#B4C2F3]">
         {label}
       </p>
 
@@ -455,7 +455,7 @@ function StatCard({
         {value}
       </p>
 
-      <p className="mt-2 text-sm text-slate-500">
+      <p className="mt-2 text-sm text-[#93A5E8]">
         {description}
       </p>
     </div>
@@ -474,8 +474,8 @@ function PerformanceCard({
   description,
 }: PerformanceCardProps) {
   return (
-    <section className="rounded-3xl border border-white/10 bg-[#111827] p-6">
-      <p className="text-sm text-slate-400">
+    <section className="rounded-3xl border border-white/10 vxd-card p-6">
+      <p className="text-sm text-[#B4C2F3]">
         {title}
       </p>
 
@@ -483,7 +483,7 @@ function PerformanceCard({
         {value}
       </p>
 
-      <p className="mt-3 text-sm leading-6 text-slate-500">
+      <p className="mt-3 text-sm leading-6 text-[#93A5E8]">
         {description}
       </p>
     </section>

@@ -143,13 +143,13 @@ export default async function CallsPage() {
   );
 
   return (
-    <div className="flex min-h-screen bg-[#070B18] text-white">
+    <div className="flex min-h-screen vxd-app text-white">
       <Sidebar />
 
       <main className="min-w-0 flex-1 p-8">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div>
-            <p className="text-sm font-medium text-blue-400">
+            <p className="text-sm font-medium text-[#7FD0FF]">
               Historique
             </p>
 
@@ -157,14 +157,14 @@ export default async function CallsPage() {
               Appels
             </h1>
 
-            <p className="mt-3 text-slate-400">
+            <p className="mt-3 text-[#B4C2F3]">
               Retrouvez les appels enregistrés par VOXO AI et
               Retell AI.
             </p>
           </div>
 
           <div className="rounded-2xl border border-white/10 bg-white/[.04] px-5 py-4">
-            <p className="text-sm text-slate-400">
+            <p className="text-sm text-[#B4C2F3]">
               Total des appels
             </p>
 
@@ -174,8 +174,8 @@ export default async function CallsPage() {
           </div>
         </div>
 
-        <section className="mt-10 overflow-hidden rounded-2xl border border-white/10 bg-[#111827]">
-          <div className="grid grid-cols-[1.3fr_1.2fr_.8fr_.8fr_.8fr] gap-4 border-b border-white/10 px-6 py-4 text-sm font-semibold text-slate-400">
+        <section className="mt-10 overflow-hidden rounded-2xl border border-white/10 vxd-card">
+          <div className="grid grid-cols-[1.3fr_1.2fr_.8fr_.8fr_.8fr] gap-4 border-b border-white/10 px-6 py-4 text-sm font-semibold text-[#B4C2F3]">
             <span>Client</span>
             <span>Entreprise</span>
             <span>Direction</span>
@@ -211,24 +211,24 @@ export default async function CallsPage() {
                       {clientName}
                     </p>
 
-                    <p className="mt-1 text-sm text-slate-500">
+                    <p className="mt-1 text-sm text-[#93A5E8]">
                       {phone}
                     </p>
 
-                    <p className="mt-1 text-xs text-slate-600">
+                    <p className="mt-1 text-xs text-[#7F92DA]">
                       {formatDateTime(call.created_at)}
                     </p>
                   </div>
 
-                  <div className="text-slate-300">
+                  <div className="text-[#D3DCFA]">
                     {companyName}
                   </div>
 
-                  <div className="text-slate-300">
+                  <div className="text-[#D3DCFA]">
                     {formatDirection(call.direction)}
                   </div>
 
-                  <div className="text-slate-300">
+                  <div className="text-[#D3DCFA]">
                     {formatDuration(call.duration_seconds)}
                   </div>
 
@@ -239,7 +239,7 @@ export default async function CallsPage() {
               );
             })
           ) : (
-            <div className="px-6 py-16 text-center text-slate-400">
+            <div className="px-6 py-16 text-center text-[#B4C2F3]">
               Aucun appel enregistré pour le moment.
             </div>
           )}
@@ -270,7 +270,7 @@ function StatusBadge({ status }: StatusBadgeProps) {
             normalizedStatus === "cancelled" ||
             normalizedStatus === "error"
           ? "border-red-400/20 bg-red-400/10 text-red-300"
-          : "border-blue-400/20 bg-blue-400/10 text-blue-300";
+          : "border-blue-400/20 bg-blue-400/10 text-[#A9DEFF]";
 
   return (
     <span
