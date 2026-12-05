@@ -18,6 +18,7 @@ import { homeV2Sora } from "@/components/home-v2/sora-font";
 import { HeroCard } from "./hero-card";
 import { ServiceRelatedRealisations } from "./service-related-realisations";
 import { ServiceIcon } from "./service-icons";
+import { ServiceShowcase } from "./service-showcase";
 import "../home-v2/home-v2.css";
 import "./service-v2.css";
 
@@ -143,6 +144,8 @@ export function ServicePageV2({
             </div>
           </div>
         </section>
+
+        <ServiceShowcase service={service} />
 
         <section
           id="solutions"

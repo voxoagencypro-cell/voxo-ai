@@ -49,6 +49,74 @@ export type ServiceSectionV2 = {
   benefit: string;
 };
 
+export type ServiceImageKey =
+  | "agentsMessagerie"
+  | "agentsN8n"
+  | "acquisitionGoogleMeta"
+  | "acquisitionQualification"
+  | "crmVoxo"
+  | "crmAcquisition";
+
+export type ServiceImage = {
+  src: string;
+  width: number;
+  height: number;
+  alt: string;
+  caption: string;
+};
+
+/** Illustrations VOXO AI existantes (public/images/marketing). */
+export const SERVICE_IMAGES: Record<ServiceImageKey, ServiceImage> = {
+  agentsMessagerie: {
+    src: "/images/marketing/voxo-agents-messagerie-appels-rdv.png",
+    width: 1942,
+    height: 809,
+    alt: "Écran VOXO AI : messagerie, appel qualifié et rendez-vous, avec un bouton pour transférer à un conseiller, entouré des icônes WhatsApp, Instagram, e-mail, téléphone et agenda.",
+    caption: "Illustration VOXO AI — messagerie, appels et rendez-vous, données fictives",
+  },
+  agentsN8n: {
+    src: "/images/marketing/voxo-agents-n8n.png",
+    width: 1942,
+    height: 809,
+    alt: "Workflow illustratif n8n reliant messages et appels à un agent IA, au CRM, aux rendez-vous, aux relances et à un conseiller humain.",
+    caption: "Illustration — exemple de workflow n8n",
+  },
+  acquisitionGoogleMeta: {
+    src: "/images/marketing/voxo-acquisition-google-meta.png",
+    width: 1942,
+    height: 809,
+    alt: "Ordinateur présentant des exemples de publicités Google Ads et Meta Ads pour VOXO AI.",
+    caption: "Illustration — exemples de campagnes Google Ads et Meta Ads",
+  },
+  acquisitionQualification: {
+    src: "/images/marketing/voxo-acquisition-qualification-suivi.png",
+    width: 1942,
+    height: 809,
+    alt: "CRM VOXO AI : demandes venues de Meta Ads et Google Ads, qualification et suivi, entouré des icônes Google, Meta, WhatsApp, Instagram, e-mail et téléphone.",
+    caption: "Illustration VOXO AI — demandes, qualification et suivi, données fictives",
+  },
+  crmVoxo: {
+    src: "/images/marketing/voxo-crm.png",
+    width: 1942,
+    height: 809,
+    alt: "Ordinateur présentant VOXO AI — CRM avec prospects, fiche client et historique.",
+    caption: "Illustration — exemple de CRM, données fictives",
+  },
+  crmAcquisition: {
+    src: "/images/marketing/voxo-crm-acquisition.png",
+    width: 1942,
+    height: 809,
+    alt: "CRM VOXO AI avec contacts, conversation et agenda, entouré des icônes Instagram, WhatsApp, e-mail, Meta, Google et téléphone.",
+    caption: "Illustration VOXO AI — exemple de fonctionnement, données fictives",
+  },
+};
+
+export type ServiceTools = {
+  title: string;
+  items: { label: string; icon: ServiceIconName }[];
+  note: string;
+};
+
 export type ServiceV2 = {
   slug: ServiceSlug;
   /** Clé du lien actif dans l'en-tête. */
@@ -61,6 +129,10 @@ export type ServiceV2 = {
   intro: string;
   heroCards: [HeroCard, HeroCard, HeroCard];
   heroAriaLabel: string;
+  /** Illustrations affichées sous le haut de page. */
+  showcase: { main: ServiceImageKey; second: ServiceImageKey };
+  /** Encadré « Connecté à vos outils » (noms en texte, sans logos). */
+  tools: ServiceTools;
   solutionsTitle: string;
   sections: ServiceSectionV2[];
   methodTitle: string;
@@ -97,6 +169,20 @@ export const SERVICES_V2: Record<ServiceSlug, ServiceV2> = {
       "Des agents IA pour répondre aux demandes fréquentes, qualifier et transférer à un humain lorsque c'est nécessaire.",
     heroAriaLabel:
       "Exemple : l'agent IA répond sur WhatsApp, décroche un appel et confirme un rendez-vous (données fictives)",
+    showcase: { main: "agentsMessagerie", second: "agentsN8n" },
+    tools: {
+      title: "Vos agents IA répondent là où sont vos clients",
+      items: [
+        { label: "WhatsApp", icon: "chat" },
+        { label: "Instagram", icon: "chat" },
+        { label: "Messenger", icon: "chat" },
+        { label: "SMS", icon: "send" },
+        { label: "E-mail", icon: "send" },
+        { label: "Appels", icon: "phone" },
+        { label: "Google Calendar", icon: "calendar" },
+      ],
+      note: "Quand une décision humaine est nécessaire, la demande est transmise à votre équipe avec tout le contexte.",
+    },
     heroCards: [
       {
         icon: "chat",
@@ -187,6 +273,20 @@ export const SERVICES_V2: Record<ServiceSlug, ServiceV2> = {
       "L'acquisition est au cœur de notre approche : campagnes, pages de conversion, qualification des demandes et suivi CRM.",
     heroAriaLabel:
       "Exemple : une campagne Meta Ads amène une demande, qualifiée puis transformée en rendez-vous (données fictives)",
+    showcase: { main: "acquisitionGoogleMeta", second: "acquisitionQualification" },
+    tools: {
+      title: "Vos campagnes, reliées à votre suivi client",
+      items: [
+        { label: "Meta Ads", icon: "megaphone" },
+        { label: "Google Ads", icon: "megaphone" },
+        { label: "Facebook", icon: "megaphone" },
+        { label: "Instagram", icon: "megaphone" },
+        { label: "Pages de destination", icon: "document" },
+        { label: "Formulaires", icon: "document" },
+        { label: "CRM", icon: "users" },
+      ],
+      note: "Chaque demande arrive avec sa source, pour suivre ce que vous apporte chaque campagne.",
+    },
     heroCards: [
       {
         icon: "megaphone",
@@ -275,6 +375,20 @@ export const SERVICES_V2: Record<ServiceSlug, ServiceV2> = {
       "Fiches clients, demandes, échanges, appels, devis et relances : tout au même endroit, à jour automatiquement.",
     heroAriaLabel:
       "Exemple : une fiche client à jour, un devis relancé puis signé, une facture payée (données fictives)",
+    showcase: { main: "crmVoxo", second: "crmAcquisition" },
+    tools: {
+      title: "Tout arrive au même endroit",
+      items: [
+        { label: "WhatsApp", icon: "chat" },
+        { label: "Appels", icon: "phone" },
+        { label: "E-mail", icon: "send" },
+        { label: "Google Calendar", icon: "calendar" },
+        { label: "Devis et factures", icon: "document" },
+        { label: "Votre CRM actuel", icon: "plug" },
+        { label: "Tableau de bord VOXO AI", icon: "chart" },
+      ],
+      note: "Si vous avez déjà un CRM, nous le connectons ; sinon, nous vous installons le tableau de bord VOXO AI.",
+    },
     heroCards: [
       {
         icon: "users",
@@ -368,6 +482,19 @@ export const SERVICES_V2: Record<ServiceSlug, ServiceV2> = {
       "Nous analysons comment vous attirez, traitez et suivez les demandes, puis proposons un plan concret — pas une liste d'outils.",
     heroAriaLabel:
       "Exemple : votre parcours client cartographié, un point de blocage repéré et un plan d'action par étapes (données fictives)",
+    showcase: { main: "agentsN8n", second: "crmVoxo" },
+    tools: {
+      title: "Ce que nous analysons avec vous",
+      items: [
+        { label: "Publicité", icon: "megaphone" },
+        { label: "Messages", icon: "chat" },
+        { label: "Appels", icon: "phone" },
+        { label: "Rendez-vous", icon: "calendar" },
+        { label: "Devis", icon: "document" },
+        { label: "Relances", icon: "send" },
+      ],
+      note: "Le plan d'action couvre l'acquisition, les agents IA, les agendas, le CRM et les automatisations.",
+    },
     heroCards: [
       {
         icon: "route",
