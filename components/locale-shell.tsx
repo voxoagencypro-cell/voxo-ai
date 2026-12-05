@@ -12,6 +12,14 @@ const BARE_PATH_SUFFIXES = [
   "/mentions-legales",
 ];
 
+const HOME_LOCALES = ["fr", "en", "de"] as const;
+
+function isHomeBarePath(pathname: string): boolean {
+  return HOME_LOCALES.some(
+    (locale) => pathname === `/${locale}` || pathname === `/${locale}/`,
+  );
+}
+
 export function LocaleShell({
   locale,
   nav,
@@ -25,9 +33,9 @@ export function LocaleShell({
 }) {
   const pathname = usePathname() ?? "";
 
-  const isBare = BARE_PATH_SUFFIXES.some((suffix) =>
-    pathname.endsWith(suffix),
-  );
+  const isBare =
+    isHomeBarePath(pathname) ||
+    BARE_PATH_SUFFIXES.some((suffix) => pathname.endsWith(suffix));
 
   if (isBare) {
     return <>{children}</>;
