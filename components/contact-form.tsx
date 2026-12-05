@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { Button } from "@/components/ui/button";
 import { FORM_SECTOR_OPTIONS } from "@/lib/form-sector-options";
 import type { Locale } from "@/lib/i18n";
 
@@ -31,9 +30,9 @@ export function ContactForm({
 
   if (sent) {
     return (
-      <div className="rounded-3xl border border-brand-400/30 bg-brand-500/[.07] p-8">
+      <div className="vxp-form-card">
         <h2 className="text-2xl font-semibold">Demande enregistrée</h2>
-        <p className="mt-3 text-zinc-400">
+        <p className="mt-3 text-[#5B6585]">
           Nous vous recontacterons prochainement à propos de votre demande.
         </p>
       </div>
@@ -78,7 +77,7 @@ export function ContactForm({
   return (
     <form
       onSubmit={onSubmit}
-      className="grid gap-5 rounded-3xl border border-white/10 bg-white/[.025] p-6 sm:p-9"
+      className="vxp-form-card grid gap-5"
     >
       <div className="grid gap-5 sm:grid-cols-2">
         <Field label="Nom" value={name} onChange={setName} required />
@@ -105,12 +104,12 @@ export function ContactForm({
           required
         />
       </div>
-      <label className="grid gap-2 text-sm text-zinc-400">
+      <label className="vxp-label grid gap-2">
         Secteur d&apos;activité
         <select
           value={sector}
           onChange={(e) => setSector(e.target.value)}
-          className="rounded-2xl border border-white/10 bg-black/50 px-4 py-3 text-white outline-none focus:border-brand-400/60"
+          className="vxp-input"
         >
           <option value="">Sélectionnez votre secteur (facultatif)</option>
           {FORM_SECTOR_OPTIONS.map((value) => (
@@ -120,27 +119,27 @@ export function ContactForm({
           ))}
         </select>
       </label>
-      <label className="grid gap-2 text-sm text-zinc-400">
+      <label className="vxp-label grid gap-2">
         Message
         <textarea
           required
           rows={6}
           value={message}
           onChange={(e) => setMessage(e.target.value)}
-          className="rounded-2xl border border-white/10 bg-black/50 px-4 py-3 text-white outline-none focus:border-brand-400/60"
+          className="vxp-input"
           placeholder="Décrivez votre besoin ou demandez une démo…"
         />
       </label>
 
       {error && (
-        <p className="text-sm text-red-400" role="alert">
+        <p className="text-sm font-semibold text-red-600" role="alert">
           {error}
         </p>
       )}
 
-      <Button type="submit" disabled={submitting} className="h-12">
+      <button type="submit" disabled={submitting} className="vxp-submit">
         {submitting ? "Envoi…" : "Envoyer ma demande"}
-      </Button>
+      </button>
     </form>
   );
 }
@@ -159,14 +158,14 @@ function Field({
   required?: boolean;
 }) {
   return (
-    <label className="grid gap-2 text-sm text-zinc-400">
+    <label className="vxp-label grid gap-2">
       {label}
       <input
         required={required}
         type={type}
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="h-12 rounded-2xl border border-white/10 bg-black/50 px-4 text-white outline-none focus:border-brand-400/60"
+        className="vxp-input h-12"
       />
     </label>
   );

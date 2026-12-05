@@ -3,6 +3,8 @@ import { redirect } from "next/navigation";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
 import Sidebar from "@/components/dashboard/Sidebar";
+import { homeV2Sora } from "@/components/home-v2/sora-font";
+import "../../../dashboard/dashboard-v2.css";
 
 type Appointment = {
   id: number;
@@ -315,13 +317,13 @@ export default async function CalendarPage({
     calendarAppointments.length;
 
   return (
-    <div className="flex min-h-screen bg-[#070B18] text-white">
+    <div className={`flex min-h-screen vxd-app text-white ${homeV2Sora.className}`}>
       <Sidebar />
 
       <main className="min-w-0 flex-1 p-8">
         <div className="flex flex-col justify-between gap-6 xl:flex-row xl:items-end">
           <div>
-            <p className="text-sm font-medium text-blue-400">
+            <p className="text-sm font-medium text-[#7FD0FF]">
               Agenda
             </p>
 
@@ -329,7 +331,7 @@ export default async function CalendarPage({
               Calendrier
             </h1>
 
-            <p className="mt-3 text-slate-400">
+            <p className="mt-3 text-[#B4C2F3]">
               Consultez tous les rendez-vous
               enregistrés par VOXO AI.
             </p>
@@ -338,7 +340,7 @@ export default async function CalendarPage({
           <div className="flex flex-wrap items-center gap-3">
             <Link
               href={todayUrl}
-              className="rounded-xl border border-white/10 bg-white/[.04] px-4 py-3 text-sm font-semibold text-slate-300 transition hover:bg-white/[.08] hover:text-white"
+              className="rounded-xl border border-white/10 bg-white/[.04] px-4 py-3 text-sm font-semibold text-[#D3DCFA] transition hover:bg-white/[.08] hover:text-white"
             >
               Aujourd’hui
             </Link>
@@ -352,7 +354,7 @@ export default async function CalendarPage({
             </Link>
 
             <div className="min-w-48 rounded-2xl border border-white/10 bg-white/[.04] px-5 py-3 text-center">
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-[#93A5E8]">
                 Mois affiché
               </p>
 
@@ -384,7 +386,7 @@ export default async function CalendarPage({
             )}
           />
 
-          <div className="flex items-center gap-5 rounded-2xl border border-white/10 bg-[#111827] px-5 py-4 text-xs">
+          <div className="flex items-center gap-5 rounded-2xl border border-white/10 vxd-card px-5 py-4 text-xs">
             <StatusLegend
               label="Confirmé"
               className="bg-emerald-400"
@@ -402,13 +404,13 @@ export default async function CalendarPage({
           </div>
         </div>
 
-        <section className="mt-8 overflow-x-auto rounded-3xl border border-white/10 bg-[#111827]">
+        <section className="mt-8 overflow-x-auto rounded-3xl border border-white/10 vxd-card">
           <div className="min-w-[1000px]">
             <div className="grid grid-cols-7 border-b border-white/10 bg-white/[.02]">
               {weekDays.map((day) => (
                 <div
                   key={day}
-                  className="border-r border-white/10 px-4 py-4 text-center text-sm font-semibold text-slate-400 last:border-r-0"
+                  className="border-r border-white/10 px-4 py-4 text-center text-sm font-semibold text-[#B4C2F3] last:border-r-0"
                 >
                   {day}
                 </div>
@@ -453,7 +455,7 @@ export default async function CalendarPage({
                         <span
                           className={`grid h-8 w-8 place-items-center rounded-full text-sm font-semibold ${
                             isToday
-                              ? "bg-blue-600 text-white"
+                              ? "bg-[#0026FC] text-white"
                               : "text-white"
                           }`}
                         >
@@ -462,7 +464,7 @@ export default async function CalendarPage({
 
                         {dayAppointments.length >
                           0 && (
-                          <span className="rounded-full bg-blue-500/15 px-2 py-1 text-xs font-semibold text-blue-300">
+                          <span className="rounded-full bg-blue-500/15 px-2 py-1 text-xs font-semibold text-[#A9DEFF]">
                             {
                               dayAppointments.length
                             }
@@ -488,7 +490,7 @@ export default async function CalendarPage({
 
                         {dayAppointments.length >
                           3 && (
-                          <p className="px-2 text-xs text-slate-500">
+                          <p className="px-2 text-xs text-[#93A5E8]">
                             +{" "}
                             {dayAppointments.length -
                               3}{" "}
@@ -558,19 +560,19 @@ function AppointmentCard({
         {clientName}
       </p>
 
-      <p className="mt-1 truncate text-xs text-slate-300">
+      <p className="mt-1 truncate text-xs text-[#D3DCFA]">
         {appointment.service_name ||
           "Service non renseigné"}
       </p>
 
       {companyName && (
-        <p className="mt-1 truncate text-xs text-slate-500">
+        <p className="mt-1 truncate text-xs text-[#93A5E8]">
           {companyName}
         </p>
       )}
 
       {appointment.employee_name && (
-        <p className="mt-1 truncate text-xs text-slate-500">
+        <p className="mt-1 truncate text-xs text-[#93A5E8]">
           {appointment.employee_name}
         </p>
       )}
@@ -588,8 +590,8 @@ function SummaryCard({
   value,
 }: SummaryCardProps) {
   return (
-    <div className="min-w-44 rounded-2xl border border-white/10 bg-[#111827] px-5 py-4">
-      <p className="text-sm text-slate-400">
+    <div className="min-w-44 rounded-2xl border border-white/10 vxd-card px-5 py-4">
+      <p className="text-sm text-[#B4C2F3]">
         {label}
       </p>
 
@@ -610,7 +612,7 @@ function StatusLegend({
   className,
 }: StatusLegendProps) {
   return (
-    <div className="flex items-center gap-2 text-slate-400">
+    <div className="flex items-center gap-2 text-[#B4C2F3]">
       <span
         className={`h-2.5 w-2.5 rounded-full ${className}`}
       />
