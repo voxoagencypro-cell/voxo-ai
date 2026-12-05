@@ -38,7 +38,7 @@ export function RealisationsSection() {
   );
 }
 
-function RealisationCard({
+export function RealisationCard({
   item,
   layout,
 }: {

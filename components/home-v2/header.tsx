@@ -15,12 +15,16 @@ type NavLabels = {
   contact: string;
 };
 
+type HeaderActive = "consulting" | "acquisition" | "agents" | "crm";
+
 export function HomeV2Header({
   locale,
   nav,
+  active,
 }: {
   locale: Locale;
   nav: NavLabels;
+  active?: HeaderActive;
 }) {
   const [open, setOpen] = useState(false);
   const panelId = useId();
@@ -41,12 +45,12 @@ export function HomeV2Header({
     };
   }, [open]);
 
-  const links = [
-    { label: nav.consulting, href: `/${locale}/consulting-ia` },
-    { label: nav.acquisition, href: `/${locale}/acquisition-publicite` },
-    { label: nav.agents, href: `/${locale}/agents-ia` },
-    { label: nav.crm, href: `/${locale}/crm-automatisation` },
-    { label: "Réalisations", href: "#realisations" },
+  const links: { label: string; href: string; key?: HeaderActive }[] = [
+    { key: "consulting", label: nav.consulting, href: `/${locale}/consulting-ia` },
+    { key: "acquisition", label: nav.acquisition, href: `/${locale}/acquisition-publicite` },
+    { key: "agents", label: nav.agents, href: `/${locale}/agents-ia` },
+    { key: "crm", label: nav.crm, href: `/${locale}/crm-automatisation` },
+    { label: "Réalisations", href: `/${locale}#realisations` },
     { label: nav.contact, href: `/${locale}/contact` },
   ];
 
@@ -64,11 +68,19 @@ export function HomeV2Header({
       </Link>
 
       <nav className="vxh-nav-desktop" aria-label="Navigation principale">
-        {links.map((item) => (
-          <Link key={item.href} href={item.href} className="vxh-nav-link">
-            {item.label}
-          </Link>
-        ))}
+        {links.map((item) => {
+          const isActive = item.key !== undefined && item.key === active;
+          return (
+            <Link
+              key={item.href}
+              href={item.href}
+              className={`vxh-nav-link${isActive ? " vxh-nav-link--active" : ""}`}
+              aria-current={isActive ? "page" : undefined}
+            >
+              {item.label}
+            </Link>
+          );
+        })}
       </nav>
 
       <Link href={`/${locale}/demo`} className="vxh-btn vxh-btn--header-demo vxh-nav-cta-desktop">
@@ -96,16 +108,20 @@ export function HomeV2Header({
           />
           <div id={panelId} className="vxh-nav-panel">
             <nav className="vxh-nav-mobile" aria-label="Navigation mobile">
-              {links.map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className="vxh-nav-mobile-link"
-                  onClick={() => setOpen(false)}
-                >
-                  {item.label}
-                </Link>
-              ))}
+              {links.map((item) => {
+                const isActive = item.key !== undefined && item.key === active;
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    className={`vxh-nav-mobile-link${isActive ? " vxh-nav-link--active" : ""}`}
+                    aria-current={isActive ? "page" : undefined}
+                    onClick={() => setOpen(false)}
+                  >
+                    {item.label}
+                  </Link>
+                );
+              })}
               <Link
                 href={`/${locale}/demo`}
                 className="vxh-btn vxh-btn--header-demo"
