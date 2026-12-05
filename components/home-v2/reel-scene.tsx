@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { REEL_ICONS, ReelCheckIcon } from "./icons";
 import { VOXO_BRAND } from "@/lib/brand-assets";
 import type { Locale } from "@/lib/i18n";
 
@@ -86,14 +87,18 @@ function ReelAnimation() {
                     </div>
                   </div>
                   <div className="vxh-reel-grid">
-                    {modules.map((m) => (
+                    {modules.map((m) => {
+                      const ModuleIcon = REEL_ICONS[m.icon];
+                      return (
                       <div
                         key={m.title}
                         className="vxh-reel-module vx-anim-rpop"
                         style={{ animationDelay: m.delay }}
                       >
                         <div className="vxh-reel-module-inner">
-                          <div className="vxh-reel-module-icon" />
+                          <div className="vxh-reel-module-icon">
+                            <ModuleIcon />
+                          </div>
                           <div className="vxh-reel-module-title">{m.title}</div>
                           <div className="vxh-reel-module-stat">
                             <span />
@@ -104,11 +109,12 @@ function ReelAnimation() {
                             style={{ animationDelay: m.check }}
                             aria-hidden
                           >
-                            ✓
+                            <ReelCheckIcon />
                           </span>
                         </div>
                       </div>
-                    ))}
+                      );
+                    })}
                   </div>
                 </div>
               </div>

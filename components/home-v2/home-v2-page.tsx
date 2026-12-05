@@ -16,6 +16,13 @@ import { HomeV2Faq } from "./faq";
 import { HomeV2Footer } from "./footer";
 import { HeroStarBadge, StarRating } from "./stars";
 import { SoloSoundProvider } from "./solo-sound";
+import {
+  CtaDecoChatIcon,
+  CtaDecoCheckIcon,
+  HandoffIcon,
+  JOURNEY_ICONS,
+  PAIN_ICONS,
+} from "./icons";
 import "./home-v2.css";
 
 const GOOGLE_MAPS_URL = "https://maps.app.goo.gl/LMBFZMgFRmcr5m6M8";
@@ -211,14 +218,18 @@ function ProblemeSection({ locale }: { locale: Locale }) {
         </p>
       </div>
       <div className="vxh-pains-grid">
-        {HOME_V2_PAINS.map((pain, i) => (
+        {HOME_V2_PAINS.map((pain, i) => {
+          const PainIcon = PAIN_ICONS[i];
+          return (
           <div
             key={pain.title}
             className="vx-anim-up"
             style={{ animationDelay: `${0.05 + i * 0.1}s` }}
           >
             <div className="vxh-pain-card vx-tilt">
-              <span className="vxh-pain-icon" aria-hidden />
+              <span className="vxh-pain-icon" aria-hidden>
+                {PainIcon ? <PainIcon /> : null}
+              </span>
               <h3>{pain.title}</h3>
               <p>{pain.text}</p>
               <Link href={`/${locale}/${pain.href}`} className="vxh-pain-link">
@@ -226,7 +237,8 @@ function ProblemeSection({ locale }: { locale: Locale }) {
               </Link>
             </div>
           </div>
-        ))}
+          );
+        })}
       </div>
     </>
   );
@@ -246,7 +258,9 @@ function JourneySection() {
       </div>
       <JourneySteps />
       <div className="vxh-human-handoff">
-        <span className="vxh-human-handoff-icon" aria-hidden />
+        <span className="vxh-human-handoff-icon" aria-hidden>
+          <HandoffIcon />
+        </span>
         <p>
           Lorsqu&apos;une demande nécessite une décision humaine, elle est transmise à la bonne personne avec le contexte utile : historique, canal, qualification et prochaines actions.
         </p>
@@ -278,6 +292,7 @@ function JourneyStepItem({
   index: number;
 }) {
   const accent = "accent" in step && step.accent;
+  const StepIcon = JOURNEY_ICONS[index];
   return (
     <div className="vxh-journey-step">
       <span
@@ -292,6 +307,7 @@ function JourneyStepItem({
           style={{ animationDelay: `${index * 1.8}s` }}
           aria-hidden
         />
+        {StepIcon ? <StepIcon /> : null}
       </span>
       <span className="vxh-journey-num">{step.num}</span>
       <span className="vxh-journey-label">{step.label}</span>
@@ -374,8 +390,16 @@ function CtaSection({ locale }: { locale: Locale }) {
   return (
     <section className="vxh-section vxh-cta-final">
       <div className="vxh-cta-orbit" aria-hidden />
-      <div className="vxh-deco vx-deco vxh-cta-deco vxh-cta-deco--l" aria-hidden />
-      <div className="vxh-deco vx-deco vxh-cta-deco vxh-cta-deco--r" aria-hidden />
+      <div className="vxh-deco vx-deco vxh-cta-deco vxh-cta-deco--l" aria-hidden>
+        <div className="vxh-cta-tile">
+          <CtaDecoChatIcon />
+        </div>
+      </div>
+      <div className="vxh-deco vx-deco vxh-cta-deco vxh-cta-deco--r" aria-hidden>
+        <div className="vxh-cta-tile vxh-cta-tile--green">
+          <CtaDecoCheckIcon />
+        </div>
+      </div>
       <div className="vxh-container vxh-cta-inner">
         <h2>Prêt à ne plus perdre de clients ?</h2>
         <p>

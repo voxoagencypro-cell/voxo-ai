@@ -1723,3 +1723,43 @@
     transition: none !important;
   }
 }
+
+/* Icônes (correctif : contenu centré dans les pastilles) */
+.vxh-human-handoff-icon,
+.vxh-reel-module-icon,
+.vxh-reel-module-check {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.vxh-pain-icon svg,
+.vxh-journey-icon svg,
+.vxh-human-handoff-icon svg,
+.vxh-reel-module-icon svg,
+.vxh-reel-module-check svg,
+.vxh-cta-tile svg {
+  display: block;
+  flex-shrink: 0;
+}
+.vxh-journey-icon svg {
+  position: relative;
+}
+.vxh-cta-tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 96px;
+  height: 96px;
+  border-radius: 28px;
+  background: linear-gradient(160deg, #fff 0%, #e2ecff 100%);
+  box-shadow: inset 0 4px 0 #fff, 0 10px 0 #8faaf0, 0 40px 46px -18px rgba(0, 8, 70, 0.65);
+  transform: rotate(-12deg);
+}
+.vxh-cta-tile--green {
+  width: 104px;
+  height: 104px;
+  border-radius: 30px;
+  background: linear-gradient(150deg, #7df0a8 0%, #22c55e 55%, #15803d 100%);
+  box-shadow: inset 0 5px 0 rgba(255, 255, 255, 0.45), 0 10px 0 #0f5e2d, 0 40px 46px -18px rgba(0, 8, 70, 0.6);
+  transform: rotate(10deg);
+}
