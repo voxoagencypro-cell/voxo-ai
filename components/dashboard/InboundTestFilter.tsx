@@ -15,7 +15,7 @@ export default function InboundTestFilter({ showTests }: Props) {
       className={`inline-flex items-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-medium transition ${
         showTests
           ? "border-amber-400/30 bg-amber-400/10 text-amber-200"
-          : "border-white/10 bg-white/[.04] text-slate-300 hover:bg-white/[.08]"
+          : "border-white/10 bg-white/[.04] text-[#D3DCFA] hover:bg-white/[.08]"
       }`}
     >
       <span

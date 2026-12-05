@@ -175,14 +175,14 @@ export default async function NotificationsPage() {
   ).length;
 
   return (
-    <div className="flex min-h-screen bg-[#070B18] text-white">
+    <div className="flex min-h-screen vxd-app text-white">
       <RealtimeRefresh />
       <Sidebar />
 
       <main className="min-w-0 flex-1 p-8">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div>
-            <p className="text-sm font-medium text-blue-400">
+            <p className="text-sm font-medium text-[#7FD0FF]">
               Centre d’activité
             </p>
 
@@ -190,14 +190,14 @@ export default async function NotificationsPage() {
               Notifications
             </h1>
 
-            <p className="mt-3 text-slate-400">
+            <p className="mt-3 text-[#B4C2F3]">
               Suivez les nouveaux appels et rendez-vous générés
               par VOXO AI.
             </p>
           </div>
 
           <div className="rounded-2xl border border-white/10 bg-white/[.04] px-5 py-4">
-            <p className="text-sm text-slate-400">
+            <p className="text-sm text-[#B4C2F3]">
               Activités récentes
             </p>
 
@@ -229,14 +229,14 @@ export default async function NotificationsPage() {
         </div>
 
         <div className="mt-8 grid gap-6 xl:grid-cols-[1.6fr_.8fr]">
-          <section className="overflow-hidden rounded-3xl border border-white/10 bg-[#111827]">
+          <section className="overflow-hidden rounded-3xl border border-white/10 vxd-card">
             <div className="flex items-center justify-between gap-4 border-b border-white/10 px-6 py-5">
               <div>
                 <h2 className="text-xl font-bold">
                   Activité récente
                 </h2>
 
-                <p className="mt-2 text-sm text-slate-500">
+                <p className="mt-2 text-sm text-[#93A5E8]">
                   Les notifications sont mises à jour
                   automatiquement.
                 </p>
@@ -271,7 +271,7 @@ export default async function NotificationsPage() {
                   Aucune notification
                 </h3>
 
-                <p className="mt-2 text-sm text-slate-500">
+                <p className="mt-2 text-sm text-[#93A5E8]">
                   Les nouveaux rendez-vous apparaîtront ici.
                 </p>
               </div>
@@ -279,13 +279,13 @@ export default async function NotificationsPage() {
           </section>
 
           <aside className="space-y-6">
-            <section className="rounded-3xl border border-white/10 bg-[#111827] p-6">
-              <p className="text-xs font-semibold uppercase tracking-[.18em] text-blue-400">
+            <section className="rounded-3xl border border-white/10 vxd-card p-6">
+              <p className="text-xs font-semibold uppercase tracking-[.18em] text-[#7FD0FF]">
                 Agent IA
               </p>
 
               <div className="mt-5 flex items-center gap-4">
-                <div className="grid h-14 w-14 place-items-center rounded-2xl bg-blue-500/15 text-xl font-bold text-blue-300">
+                <div className="grid h-14 w-14 place-items-center rounded-2xl bg-blue-500/15 text-xl font-bold text-[#A9DEFF]">
                   E
                 </div>
 
@@ -326,7 +326,7 @@ export default async function NotificationsPage() {
               </div>
             </section>
 
-            <section className="rounded-3xl border border-white/10 bg-[#111827] p-6">
+            <section className="rounded-3xl border border-white/10 vxd-card p-6">
               <h2 className="text-lg font-bold">
                 Accès rapide
               </h2>
@@ -481,10 +481,10 @@ function NotificationRow({
               {notification.title}
             </p>
 
-            <p className="mt-1 text-sm text-slate-400">
+            <p className="mt-1 text-sm text-[#B4C2F3]">
               {notification.clientName}
 
-              <span className="mx-2 text-slate-700">
+              <span className="mx-2 text-[#6F84D4]">
                 •
               </span>
 
@@ -492,12 +492,12 @@ function NotificationRow({
             </p>
           </div>
 
-          <span className="shrink-0 text-xs text-slate-500">
+          <span className="shrink-0 text-xs text-[#93A5E8]">
             {formatRelativeTime(notification.createdAt)}
           </span>
         </div>
 
-        <p className="mt-3 line-clamp-2 text-sm leading-6 text-slate-500">
+        <p className="mt-3 line-clamp-2 text-sm leading-6 text-[#93A5E8]">
           {notification.description}
         </p>
       </div>
@@ -549,10 +549,10 @@ function SummaryCard({
       className={`rounded-2xl border p-5 ${
         urgent
           ? "border-red-400/15 bg-red-400/[.06]"
-          : "border-white/10 bg-[#111827]"
+          : "border-white/10 vxd-card"
       }`}
     >
-      <p className="text-sm text-slate-400">
+      <p className="text-sm text-[#B4C2F3]">
         {label}
       </p>
 
@@ -560,7 +560,7 @@ function SummaryCard({
         {value}
       </p>
 
-      <p className="mt-2 text-sm text-slate-500">
+      <p className="mt-2 text-sm text-[#93A5E8]">
         {description}
       </p>
     </div>
@@ -580,7 +580,7 @@ function StatusRow({
 }: StatusRowProps) {
   return (
     <div className="flex items-center justify-between rounded-xl border border-white/[.07] bg-black/10 px-4 py-3">
-      <span className="text-sm text-slate-400">
+      <span className="text-sm text-[#B4C2F3]">
         {label}
       </span>
 
@@ -609,11 +609,11 @@ function QuickLink({
   return (
     <Link
       href={href}
-      className="flex items-center justify-between rounded-xl border border-white/[.07] bg-black/10 px-4 py-3 text-sm font-semibold text-slate-300 transition hover:border-blue-400/20 hover:bg-blue-500/10 hover:text-white"
+      className="flex items-center justify-between rounded-xl border border-white/[.07] bg-black/10 px-4 py-3 text-sm font-semibold text-[#D3DCFA] transition hover:border-blue-400/20 hover:bg-blue-500/10 hover:text-white"
     >
       {label}
 
-      <span className="text-blue-400">
+      <span className="text-[#7FD0FF]">
         →
       </span>
     </Link>

@@ -222,20 +222,20 @@ export default async function CallDetailsPage({
     );
 
   return (
-    <div className="flex min-h-screen bg-[#070B18] text-white">
+    <div className="flex min-h-screen vxd-app text-white">
       <Sidebar />
 
       <main className="min-w-0 flex-1 p-8">
         <Link
           href="/dashboard/appels"
-          className="inline-flex text-sm font-semibold text-blue-400 transition hover:text-blue-300"
+          className="inline-flex text-sm font-semibold text-[#7FD0FF] transition hover:text-[#A9DEFF]"
         >
           ← Retour aux appels
         </Link>
 
         <div className="mt-8 flex flex-col justify-between gap-6 lg:flex-row lg:items-start">
           <div>
-            <p className="text-sm font-medium text-blue-400">
+            <p className="text-sm font-medium text-[#7FD0FF]">
               Détail de l’appel
             </p>
 
@@ -243,7 +243,7 @@ export default async function CallDetailsPage({
               {clientName}
             </h1>
 
-            <p className="mt-3 text-lg text-slate-400">
+            <p className="mt-3 text-lg text-[#B4C2F3]">
               {companyName}
             </p>
 
@@ -251,7 +251,7 @@ export default async function CallDetailsPage({
               {phone !== "Non renseigné" && (
                 <a
                   href={`tel:${phone}`}
-                  className="inline-flex rounded-xl border border-white/10 bg-white/[.04] px-4 py-2 text-sm font-semibold text-slate-300 transition hover:bg-white/[.08] hover:text-white"
+                  className="inline-flex rounded-xl border border-white/10 bg-white/[.04] px-4 py-2 text-sm font-semibold text-[#D3DCFA] transition hover:bg-white/[.08] hover:text-white"
                 >
                   Appeler le client
                 </a>
@@ -260,7 +260,7 @@ export default async function CallDetailsPage({
               {email !== "Non renseigné" && (
                 <a
                   href={`mailto:${email}`}
-                  className="inline-flex rounded-xl border border-white/10 bg-white/[.04] px-4 py-2 text-sm font-semibold text-slate-300 transition hover:bg-white/[.08] hover:text-white"
+                  className="inline-flex rounded-xl border border-white/10 bg-white/[.04] px-4 py-2 text-sm font-semibold text-[#D3DCFA] transition hover:bg-white/[.08] hover:text-white"
                 >
                   Envoyer un e-mail
                 </a>
@@ -268,7 +268,7 @@ export default async function CallDetailsPage({
 
               <Link
                 href="/dashboard/rendez-vous"
-                className="inline-flex rounded-xl border border-blue-400/20 bg-blue-500/10 px-4 py-2 text-sm font-semibold text-blue-300 transition hover:bg-blue-500/20 hover:text-white"
+                className="inline-flex rounded-xl border border-blue-400/20 bg-blue-500/10 px-4 py-2 text-sm font-semibold text-[#A9DEFF] transition hover:bg-blue-500/20 hover:text-white"
               >
                 Voir les rendez-vous
               </Link>
@@ -305,7 +305,7 @@ export default async function CallDetailsPage({
         </div>
 
         <div className="mt-6 grid gap-6 xl:grid-cols-2">
-          <section className="rounded-3xl border border-white/10 bg-[#111827] p-6">
+          <section className="rounded-3xl border border-white/10 vxd-card p-6">
             <h2 className="text-xl font-bold">
               Informations du client
             </h2>
@@ -333,14 +333,14 @@ export default async function CallDetailsPage({
             </div>
           </section>
 
-          <section className="rounded-3xl border border-white/10 bg-[#111827] p-6">
+          <section className="rounded-3xl border border-white/10 vxd-card p-6">
             <div className="flex items-start justify-between gap-4">
               <div>
                 <h2 className="text-xl font-bold">
                   Rendez-vous
                 </h2>
 
-                <p className="mt-2 text-sm text-slate-500">
+                <p className="mt-2 text-sm text-[#93A5E8]">
                   Rendez-vous correspondant au client.
                 </p>
               </div>
@@ -389,10 +389,10 @@ export default async function CallDetailsPage({
           </section>
         </div>
 
-        <section className="mt-6 rounded-3xl border border-white/10 bg-[#111827] p-6">
+        <section className="mt-6 rounded-3xl border border-white/10 vxd-card p-6">
           <div className="flex flex-col justify-between gap-5 md:flex-row md:items-start">
             <div>
-              <p className="text-sm font-medium text-blue-400">
+              <p className="text-sm font-medium text-[#7FD0FF]">
                 Analyse automatique
               </p>
 
@@ -401,26 +401,26 @@ export default async function CallDetailsPage({
               </h2>
             </div>
 
-            <span className="inline-flex w-fit rounded-full border border-blue-400/20 bg-blue-500/10 px-3 py-1 text-xs font-semibold text-blue-300">
+            <span className="inline-flex w-fit rounded-full border border-blue-400/20 bg-blue-500/10 px-3 py-1 text-xs font-semibold text-[#A9DEFF]">
               VOXO AI
             </span>
           </div>
 
-          <p className="mt-6 whitespace-pre-line leading-8 text-slate-300">
+          <p className="mt-6 whitespace-pre-line leading-8 text-[#D3DCFA]">
             {call.summary ||
               appointment?.notes ||
               "Aucun résumé n’est disponible pour cet appel."}
           </p>
         </section>
 
-        <section className="mt-6 rounded-3xl border border-white/10 bg-[#111827] p-6">
+        <section className="mt-6 rounded-3xl border border-white/10 vxd-card p-6">
           <div className="flex flex-col justify-between gap-5 md:flex-row md:items-center">
             <div>
               <h2 className="text-xl font-bold">
                 Enregistrement audio
               </h2>
 
-              <p className="mt-2 text-sm text-slate-500">
+              <p className="mt-2 text-sm text-[#93A5E8]">
                 Enregistrement audio Retell AI.
               </p>
             </div>
@@ -437,16 +437,16 @@ export default async function CallDetailsPage({
                 la lecture audio.
               </audio>
             ) : (
-              <span className="inline-flex w-fit rounded-xl border border-white/10 bg-white/[.04] px-5 py-3 text-sm font-semibold text-slate-500">
+              <span className="inline-flex w-fit rounded-xl border border-white/10 bg-white/[.04] px-5 py-3 text-sm font-semibold text-[#93A5E8]">
                 Audio indisponible
               </span>
             )}
           </div>
         </section>
 
-        <section className="mt-6 rounded-3xl border border-white/10 bg-[#111827] p-6">
+        <section className="mt-6 rounded-3xl border border-white/10 vxd-card p-6">
           <div>
-            <p className="text-sm font-medium text-blue-400">
+            <p className="text-sm font-medium text-[#7FD0FF]">
               Conversation
             </p>
 
@@ -454,7 +454,7 @@ export default async function CallDetailsPage({
               Transcription complète
             </h2>
 
-            <p className="mt-2 text-sm text-slate-500">
+            <p className="mt-2 text-sm text-[#93A5E8]">
               Conversation entre le client et Emma IA.
             </p>
           </div>
@@ -470,7 +470,7 @@ export default async function CallDetailsPage({
           </div>
         </section>
 
-        <section className="mt-6 rounded-3xl border border-white/10 bg-[#111827] p-6">
+        <section className="mt-6 rounded-3xl border border-white/10 vxd-card p-6">
           <h2 className="text-xl font-bold">
             Activité liée à l’appel
           </h2>
@@ -519,7 +519,7 @@ function InfoItem({
 }: InfoItemProps) {
   return (
     <div className="rounded-2xl border border-white/[.07] bg-black/10 p-4">
-      <p className="text-sm text-slate-500">
+      <p className="text-sm text-[#93A5E8]">
         {label}
       </p>
 
@@ -542,8 +542,8 @@ function StatCard({
   description,
 }: StatCardProps) {
   return (
-    <div className="rounded-2xl border border-white/10 bg-[#111827] p-5">
-      <p className="text-sm text-slate-400">
+    <div className="rounded-2xl border border-white/10 vxd-card p-5">
+      <p className="text-sm text-[#B4C2F3]">
         {label}
       </p>
 
@@ -551,7 +551,7 @@ function StatCard({
         {value}
       </p>
 
-      <p className="mt-2 text-sm text-slate-500">
+      <p className="mt-2 text-sm text-[#93A5E8]">
         {description}
       </p>
     </div>
@@ -573,15 +573,15 @@ function TranscriptMessage({
     <div
       className={`max-w-3xl rounded-2xl px-5 py-4 ${
         isAssistant
-          ? "ml-auto border border-blue-400/15 bg-blue-500/10 text-blue-100"
-          : "border border-white/[.07] bg-white/[.04] text-slate-300"
+          ? "ml-auto border border-blue-400/15 bg-blue-500/10 text-[#E3F4FF]"
+          : "border border-white/[.07] bg-white/[.04] text-[#D3DCFA]"
       }`}
     >
       <p
         className={`text-xs font-semibold uppercase tracking-wider ${
           isAssistant
-            ? "text-blue-400"
-            : "text-slate-500"
+            ? "text-[#7FD0FF]"
+            : "text-[#93A5E8]"
         }`}
       >
         {isAssistant ? "Emma IA" : "Client"}
@@ -612,7 +612,7 @@ function ActivityItem({
           className={`grid h-8 w-8 shrink-0 place-items-center rounded-full text-sm font-bold ${
             completed
               ? "bg-emerald-400/10 text-emerald-300"
-              : "bg-white/[.05] text-slate-500"
+              : "bg-white/[.05] text-[#93A5E8]"
           }`}
         >
           {completed ? "✓" : "—"}
@@ -623,7 +623,7 @@ function ActivityItem({
         </p>
       </div>
 
-      <p className="mt-3 text-sm leading-6 text-slate-500">
+      <p className="mt-3 text-sm leading-6 text-[#93A5E8]">
         {value}
       </p>
     </div>
@@ -654,7 +654,7 @@ function StatusBadge({
         : normalizedStatus === "failed" ||
             normalizedStatus === "cancelled"
           ? "border-red-400/20 bg-red-400/10 text-red-300"
-          : "border-blue-400/20 bg-blue-400/10 text-blue-300";
+          : "border-blue-400/20 bg-blue-400/10 text-[#A9DEFF]";
 
   return (
     <span

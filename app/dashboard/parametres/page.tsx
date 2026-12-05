@@ -2,12 +2,12 @@ import Sidebar from "@/components/dashboard/Sidebar";
 
 export default function SettingsPage() {
   return (
-    <div className="flex min-h-screen bg-[#070B18] text-white">
+    <div className="flex min-h-screen vxd-app text-white">
       <Sidebar />
 
       <main className="min-w-0 flex-1 p-8">
         <div>
-          <p className="text-sm font-medium text-blue-400">
+          <p className="text-sm font-medium text-[#7FD0FF]">
             Configuration
           </p>
 
@@ -15,7 +15,7 @@ export default function SettingsPage() {
             Paramètres
           </h1>
 
-          <p className="mt-3 text-slate-400">
+          <p className="mt-3 text-[#B4C2F3]">
             Configurez votre agent IA et les connexions de VOXO AI.
           </p>
         </div>
@@ -258,7 +258,7 @@ export default function SettingsPage() {
         <div className="mt-8 flex justify-end">
           <button
             type="button"
-            className="rounded-xl bg-blue-600 px-6 py-3 font-semibold text-white transition hover:bg-blue-500"
+            className="rounded-xl bg-[#0026FC] px-6 py-3 font-semibold text-white transition hover:bg-[#1C4BFF]"
           >
             Enregistrer les modifications
           </button>
@@ -280,12 +280,12 @@ function SettingsCard({
   children,
 }: SettingsCardProps) {
   return (
-    <section className="rounded-3xl border border-white/10 bg-[#111827] p-6">
+    <section className="rounded-3xl border border-white/10 vxd-card p-6">
       <h2 className="text-xl font-bold">
         {title}
       </h2>
 
-      <p className="mt-2 text-sm text-slate-500">
+      <p className="mt-2 text-sm text-[#93A5E8]">
         {description}
       </p>
 
@@ -313,7 +313,7 @@ function Field({
 }: FieldProps) {
   return (
     <label className="block">
-      <span className="text-sm font-medium text-slate-300">
+      <span className="text-sm font-medium text-[#D3DCFA]">
         {label}
       </span>
 
@@ -322,7 +322,7 @@ function Field({
         defaultValue={defaultValue}
         placeholder={placeholder}
         disabled={disabled}
-        className="mt-2 w-full rounded-xl border border-white/10 bg-black/20 px-4 py-3 text-white outline-none transition placeholder:text-slate-600 focus:border-blue-500 disabled:cursor-not-allowed disabled:text-slate-500"
+        className="mt-2 w-full rounded-xl border border-white/10 bg-black/20 px-4 py-3 text-white outline-none transition placeholder:text-[#7F92DA] focus:border-[#7FD0FF] disabled:cursor-not-allowed disabled:text-[#93A5E8]"
       />
     </label>
   );
@@ -339,14 +339,14 @@ function TextAreaField({
 }: TextAreaFieldProps) {
   return (
     <label className="block">
-      <span className="text-sm font-medium text-slate-300">
+      <span className="text-sm font-medium text-[#D3DCFA]">
         {label}
       </span>
 
       <textarea
         defaultValue={defaultValue}
         rows={6}
-        className="mt-2 w-full resize-none rounded-xl border border-white/10 bg-black/20 px-4 py-3 leading-7 text-white outline-none transition focus:border-blue-500"
+        className="mt-2 w-full resize-none rounded-xl border border-white/10 bg-black/20 px-4 py-3 leading-7 text-white outline-none transition focus:border-[#7FD0FF]"
       />
     </label>
   );
@@ -368,13 +368,13 @@ function SelectField({
 }: SelectFieldProps) {
   return (
     <label className="block">
-      <span className="text-sm font-medium text-slate-300">
+      <span className="text-sm font-medium text-[#D3DCFA]">
         {label}
       </span>
 
       <select
         defaultValue={defaultValue}
-        className="mt-2 w-full rounded-xl border border-white/10 bg-[#0B1120] px-4 py-3 text-white outline-none transition focus:border-blue-500"
+        className="mt-2 w-full rounded-xl border border-white/10 vxd-card-deep px-4 py-3 text-white outline-none transition focus:border-[#7FD0FF]"
       >
         {options.map((option) => (
           <option
@@ -407,7 +407,7 @@ function ToggleRow({
           {label}
         </p>
 
-        <p className="mt-1 text-sm leading-6 text-slate-500">
+        <p className="mt-1 text-sm leading-6 text-[#93A5E8]">
           {description}
         </p>
       </div>
@@ -416,7 +416,7 @@ function ToggleRow({
         type="button"
         aria-label={label}
         className={`relative h-7 w-12 shrink-0 rounded-full transition ${
-          enabled ? "bg-blue-600" : "bg-slate-700"
+          enabled ? "bg-[#0026FC]" : "bg-slate-700"
         }`}
       >
         <span

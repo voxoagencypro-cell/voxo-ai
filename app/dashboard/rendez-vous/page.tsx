@@ -154,13 +154,13 @@ export default async function AppointmentsPage() {
     }).length;
 
   return (
-    <div className="flex min-h-screen bg-[#070B18] text-white">
+    <div className="flex min-h-screen vxd-app text-white">
       <Sidebar />
 
       <main className="min-w-0 flex-1 p-8">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div>
-            <p className="text-sm font-medium text-blue-400">
+            <p className="text-sm font-medium text-[#7FD0FF]">
               Agenda
             </p>
 
@@ -168,7 +168,7 @@ export default async function AppointmentsPage() {
               Rendez-vous
             </h1>
 
-            <p className="mt-3 text-slate-400">
+            <p className="mt-3 text-[#B4C2F3]">
               Consultez les rendez-vous enregistrés par VOXO AI.
             </p>
           </div>
@@ -191,8 +191,8 @@ export default async function AppointmentsPage() {
           </div>
         </div>
 
-        <section className="mt-10 overflow-hidden rounded-2xl border border-white/10 bg-[#111827]">
-          <div className="grid grid-cols-[1.2fr_1.2fr_1fr_.9fr_.9fr] gap-4 border-b border-white/10 px-6 py-4 text-sm font-semibold text-slate-400">
+        <section className="mt-10 overflow-hidden rounded-2xl border border-white/10 vxd-card">
+          <div className="grid grid-cols-[1.2fr_1.2fr_1fr_.9fr_.9fr] gap-4 border-b border-white/10 px-6 py-4 text-sm font-semibold text-[#B4C2F3]">
             <span>Client</span>
             <span>Service</span>
             <span>Entreprise</span>
@@ -223,22 +223,22 @@ export default async function AppointmentsPage() {
                       {clientName}
                     </p>
 
-                    <p className="mt-1 text-sm text-slate-500">
+                    <p className="mt-1 text-sm text-[#93A5E8]">
                       {appointment.client?.phone ||
                         "Téléphone non renseigné"}
                     </p>
                   </div>
 
-                  <div className="text-slate-300">
+                  <div className="text-[#D3DCFA]">
                     {appointment.service_name ||
                       "Service non renseigné"}
                   </div>
 
-                  <div className="text-slate-300">
+                  <div className="text-[#D3DCFA]">
                     {companyName}
                   </div>
 
-                  <div className="text-slate-300">
+                  <div className="text-[#D3DCFA]">
                     {formatDateTime(appointment.start_at)}
                   </div>
 
@@ -251,7 +251,7 @@ export default async function AppointmentsPage() {
               );
             })
           ) : (
-            <div className="px-6 py-16 text-center text-slate-400">
+            <div className="px-6 py-16 text-center text-[#B4C2F3]">
               Aucun rendez-vous enregistré.
             </div>
           )}
@@ -272,7 +272,7 @@ function SummaryCard({
 }: SummaryCardProps) {
   return (
     <div className="min-w-28 rounded-2xl border border-white/10 bg-white/[.04] px-4 py-3">
-      <p className="text-xs text-slate-500">
+      <p className="text-xs text-[#93A5E8]">
         {label}
       </p>
 

@@ -97,19 +97,19 @@ export default async function DemoRequestsPage({
   ).length;
 
   return (
-    <div className="flex min-h-screen bg-[#070B18] text-white">
+    <div className="flex min-h-screen vxd-app text-white">
       <Sidebar />
 
       <main className="min-w-0 flex-1 p-8">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div>
-            <p className="text-sm font-medium text-blue-400">ADMIN VOXO</p>
+            <p className="text-sm font-medium text-[#7FD0FF]">ADMIN VOXO</p>
 
             <h1 className="mt-2 text-4xl font-bold sm:text-5xl">
               Demandes entrantes
             </h1>
 
-            <p className="mt-3 max-w-2xl text-slate-400">
+            <p className="mt-3 max-w-2xl text-[#B4C2F3]">
               Demandes de démo et formulaires portail (5 étapes), avec statuts
               et réponses lisibles — sans données de test par défaut.
             </p>
@@ -120,13 +120,13 @@ export default async function DemoRequestsPage({
 
             <div className="flex gap-4">
               <div className="rounded-2xl border border-white/10 bg-white/[.04] px-5 py-4">
-                <p className="text-sm text-slate-400">Total (hors tests)</p>
+                <p className="text-sm text-[#B4C2F3]">Total (hors tests)</p>
                 <p className="mt-1 text-3xl font-bold">{totalNonTest}</p>
               </div>
 
               <div className="rounded-2xl border border-blue-400/20 bg-blue-400/10 px-5 py-4">
-                <p className="text-sm text-blue-300">Nouvelles (hors tests)</p>
-                <p className="mt-1 text-3xl font-bold text-blue-300">
+                <p className="text-sm text-[#A9DEFF]">Nouvelles (hors tests)</p>
+                <p className="mt-1 text-3xl font-bold text-[#A9DEFF]">
                   {newNonTest}
                 </p>
               </div>
@@ -134,8 +134,8 @@ export default async function DemoRequestsPage({
           </div>
         </div>
 
-        <section className="mt-10 overflow-x-auto rounded-2xl border border-white/10 bg-[#111827]">
-          <div className="min-w-[960px] grid grid-cols-[1fr_1fr_1fr_.9fr_.8fr_.9fr_1fr] gap-4 border-b border-white/10 px-6 py-4 text-sm font-semibold text-slate-400">
+        <section className="mt-10 overflow-x-auto rounded-2xl border border-white/10 vxd-card">
+          <div className="min-w-[960px] grid grid-cols-[1fr_1fr_1fr_.9fr_.8fr_.9fr_1fr] gap-4 border-b border-white/10 px-6 py-4 text-sm font-semibold text-[#B4C2F3]">
             <span>Type</span>
             <span>Contact</span>
             <span>Entreprise</span>
@@ -162,12 +162,12 @@ export default async function DemoRequestsPage({
 
                 <div>
                   <p className="font-semibold text-white">{lead.contactName}</p>
-                  <p className="mt-1 text-sm text-slate-500">{lead.email}</p>
+                  <p className="mt-1 text-sm text-[#93A5E8]">{lead.email}</p>
                 </div>
 
-                <div className="text-slate-300">{lead.company}</div>
+                <div className="text-[#D3DCFA]">{lead.company}</div>
 
-                <div className="text-slate-300">{lead.phone}</div>
+                <div className="text-[#D3DCFA]">{lead.phone}</div>
 
                 <div>
                   <DemoStatusSelect
@@ -183,7 +183,7 @@ export default async function DemoRequestsPage({
                   />
                 </div>
 
-                <div className="text-slate-300">
+                <div className="text-[#D3DCFA]">
                   {formatDateTime(lead.occurredAt)}
                 </div>
 
@@ -201,7 +201,7 @@ export default async function DemoRequestsPage({
                         ? "Votre demande de démonstration VOXO AI"
                         : "Suite à votre demande sur VOXO AI",
                     )}`}
-                    className="inline-flex items-center justify-center rounded-lg border border-blue-400/20 bg-blue-400/10 px-3 py-2 text-xs font-semibold text-blue-300 transition hover:bg-blue-400/20"
+                    className="inline-flex items-center justify-center rounded-lg border border-blue-400/20 bg-blue-400/10 px-3 py-2 text-xs font-semibold text-[#A9DEFF] transition hover:bg-blue-400/20"
                   >
                     E-mail
                   </a>
@@ -209,7 +209,7 @@ export default async function DemoRequestsPage({
               </div>
             ))
           ) : (
-            <div className="px-6 py-16 text-center text-slate-400">
+            <div className="px-6 py-16 text-center text-[#B4C2F3]">
               {showTests
                 ? "Aucune demande enregistrée."
                 : "Aucune demande (hors tests). Activez « Afficher les tests » pour voir les entrées de test."}
@@ -239,17 +239,17 @@ export default async function DemoRequestsPage({
                       {lead.contactName} — {lead.company}
                     </p>
 
-                    <p className="mt-1 text-sm text-slate-500">
+                    <p className="mt-1 text-sm text-[#93A5E8]">
                       {lead.email} • {lead.phone}
                     </p>
                   </div>
 
-                  <span className="text-sm text-slate-500">
+                  <span className="text-sm text-[#93A5E8]">
                     {formatDateTime(lead.occurredAt)}
                   </span>
                 </div>
 
-                <p className="mt-4 text-sm text-slate-400">{lead.summaryLine}</p>
+                <p className="mt-4 text-sm text-[#B4C2F3]">{lead.summaryLine}</p>
 
                 <dl className="mt-6 grid gap-4 sm:grid-cols-2">
                   {lead.detailFields.map((field) => (
@@ -257,10 +257,10 @@ export default async function DemoRequestsPage({
                       key={`${lead.id}-${field.label}`}
                       className="rounded-xl border border-white/[0.06] bg-black/20 p-4"
                     >
-                      <dt className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                      <dt className="text-xs font-semibold uppercase tracking-wide text-[#93A5E8]">
                         {field.label}
                       </dt>
-                      <dd className="mt-2 text-sm leading-6 text-slate-200">
+                      <dd className="mt-2 text-sm leading-6 text-[#E6ECFE]">
                         {field.value}
                       </dd>
                     </div>
@@ -277,7 +277,7 @@ export default async function DemoRequestsPage({
 
                   <a
                     href={`mailto:${lead.email}`}
-                    className="rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-500"
+                    className="rounded-xl bg-[#0026FC] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#1C4BFF]"
                   >
                     Envoyer un e-mail
                   </a>

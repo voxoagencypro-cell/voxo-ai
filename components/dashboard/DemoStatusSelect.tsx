@@ -62,7 +62,7 @@ export default function DemoStatusSelect({
       value={currentStatus}
       onChange={handleChange}
       disabled={saving}
-      className="rounded-xl border border-white/10 bg-[#111827] px-3 py-2 text-sm text-white outline-none disabled:opacity-50"
+      className="rounded-xl border border-white/10 vxd-card px-3 py-2 text-sm text-white outline-none disabled:opacity-50"
     >
       <option value="new">Nouveau</option>
       <option value="contacted">Contacté</option>
