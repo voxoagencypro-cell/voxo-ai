@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { MarketingHomePage } from "@/components/marketing-home-page";
+import { HomeV2Page } from "@/components/home-v2/home-v2-page";
 import { ProfessionalServiceJsonLd } from "@/components/professional-service-jsonld";
 import { isLocale } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
@@ -36,7 +36,7 @@ export default async function Page({
   return (
     <>
       {locale === "fr" ? <ProfessionalServiceJsonLd /> : null}
-      <MarketingHomePage locale={locale} />
+      <HomeV2Page locale={locale} />
     </>
   );
 }
