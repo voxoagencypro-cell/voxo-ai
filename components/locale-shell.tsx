@@ -14,9 +14,26 @@ const BARE_PATH_SUFFIXES = [
 
 const HOME_LOCALES = ["fr", "en", "de"] as const;
 
+const SERVICE_BARE_SUFFIXES = [
+  "/agents-ia",
+  "/acquisition-publicite",
+  "/crm-automatisation",
+  "/consulting-ia",
+] as const;
+
 function isHomeBarePath(pathname: string): boolean {
   return HOME_LOCALES.some(
     (locale) => pathname === `/${locale}` || pathname === `/${locale}/`,
+  );
+}
+
+function isServiceBarePath(pathname: string): boolean {
+  return HOME_LOCALES.some((locale) =>
+    SERVICE_BARE_SUFFIXES.some(
+      (suffix) =>
+        pathname === `/${locale}${suffix}` ||
+        pathname === `/${locale}${suffix}/`,
+    ),
   );
 }
 
@@ -35,6 +52,7 @@ export function LocaleShell({
 
   const isBare =
     isHomeBarePath(pathname) ||
+    isServiceBarePath(pathname) ||
     BARE_PATH_SUFFIXES.some((suffix) => pathname.endsWith(suffix));
 
   if (isBare) {

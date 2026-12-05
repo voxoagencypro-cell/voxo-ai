@@ -357,6 +357,11 @@
 }
 .vxh-nav-link { color: rgba(255, 255, 255, 0.88); }
 .vxh-nav-link:hover { color: #fff; }
+.vxh-nav-link--active {
+  color: #fff;
+  padding-bottom: 6px;
+  box-shadow: inset 0 -2px 0 #fff;
+}
 .vxh-btn--header-demo {
   height: 46px;
   padding: 0 20px;
