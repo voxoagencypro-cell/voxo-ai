@@ -19,7 +19,8 @@ export type ServiceIconName =
   | "target"
   | "search"
   | "route"
-  | "map";
+  | "map"
+  | "mail";
 
 export type ServiceSlug =
   | "agents-ia"
@@ -177,7 +178,7 @@ export const SERVICES_V2: Record<ServiceSlug, ServiceV2> = {
         { label: "Instagram", icon: "chat" },
         { label: "Messenger", icon: "chat" },
         { label: "SMS", icon: "send" },
-        { label: "E-mail", icon: "send" },
+        { label: "E-mail", icon: "mail" },
         { label: "Appels", icon: "phone" },
         { label: "Google Calendar", icon: "calendar" },
       ],
@@ -283,6 +284,7 @@ export const SERVICES_V2: Record<ServiceSlug, ServiceV2> = {
         { label: "Instagram", icon: "megaphone" },
         { label: "Pages de destination", icon: "document" },
         { label: "Formulaires", icon: "document" },
+        { label: "E-mail", icon: "mail" },
         { label: "CRM", icon: "users" },
       ],
       note: "Chaque demande arrive avec sa source, pour suivre ce que vous apporte chaque campagne.",
@@ -381,7 +383,7 @@ export const SERVICES_V2: Record<ServiceSlug, ServiceV2> = {
       items: [
         { label: "WhatsApp", icon: "chat" },
         { label: "Appels", icon: "phone" },
-        { label: "E-mail", icon: "send" },
+        { label: "E-mail", icon: "mail" },
         { label: "Google Calendar", icon: "calendar" },
         { label: "Devis et factures", icon: "document" },
         { label: "Votre CRM actuel", icon: "plug" },
@@ -488,6 +490,7 @@ export const SERVICES_V2: Record<ServiceSlug, ServiceV2> = {
       items: [
         { label: "Publicité", icon: "megaphone" },
         { label: "Messages", icon: "chat" },
+        { label: "E-mails", icon: "mail" },
         { label: "Appels", icon: "phone" },
         { label: "Rendez-vous", icon: "calendar" },
         { label: "Devis", icon: "document" },
