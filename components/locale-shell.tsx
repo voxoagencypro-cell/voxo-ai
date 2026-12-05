@@ -28,6 +28,12 @@ const SERVICE_BARE_SUFFIXES = [
   "/ia-salon-coiffure-geneve",
   "/ia-institut-beaute-geneve",
   "/ia-coach-sportif-geneve",
+  // Pages simples v2
+  "/tarifs",
+  "/contact",
+  "/demo",
+  // Calendrier de l'espace client (design du tableau de bord)
+  "/tarifs/calendrier",
 ] as const;
 
 function isHomeBarePath(pathname: string): boolean {

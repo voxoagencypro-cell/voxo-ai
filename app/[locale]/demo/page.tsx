@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { DemoRequest } from "../../../components/demo-request";
+import { PageHeroV2, PageRootV2 } from "@/components/page-v2/simple-page-v2";
 import { isLocale } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
 
@@ -29,5 +30,11 @@ export default async function Page({
     notFound();
   }
 
-  return <DemoRequest locale={locale} />;
+  return (
+    <PageRootV2 locale={locale}>
+      <PageHeroV2 locale={locale} className="vxp-demo">
+        <DemoRequest locale={locale} />
+      </PageHeroV2>
+    </PageRootV2>
+  );
 }

@@ -65,23 +65,23 @@ export function DemoRequest({ locale }: DemoRequestProps) {
   }
 
   return (
-    <main className="min-h-screen bg-[#02050b] px-5 pb-20 pt-32 text-white">
+    <main className="relative px-5 pb-24 pt-10 text-white">
       <div className="mx-auto max-w-6xl">
         <div className="grid gap-12 lg:grid-cols-2 lg:items-start">
           {/* Partie gauche */}
           <div className="pt-8">
-            <div className="mb-5 inline-flex rounded-full border border-brand-500/30 bg-brand-500/10 px-4 py-2 text-sm font-semibold text-brand-300">
+            <div className="mb-5 inline-flex rounded-full bg-white/15 px-4 py-2 text-sm font-bold tracking-[0.1em] text-white shadow-[inset_0_0_0_1px_rgba(255,255,255,0.3)]">
               DÉMO GRATUITE · SYSTÈME IA
             </div>
 
-            <h1 className="max-w-xl text-4xl font-bold leading-tight sm:text-5xl lg:text-6xl">
+            <h1 className="max-w-xl text-4xl font-bold leading-[1.06] tracking-[-0.04em] sm:text-5xl lg:text-6xl">
               Voyez comment nous relions
-              <span className="block bg-gradient-to-r from-brand-300 to-brand-500 bg-clip-text text-transparent">
+              <span className="mt-2 block"><span className="vxp-demo-highlight">
                 acquisition, messages, appels et CRM.
-              </span>
+              </span></span>
             </h1>
 
-            <p className="mt-6 max-w-xl text-lg leading-8 text-gray-400">
+            <p className="mt-6 max-w-xl text-lg leading-8 text-white/90">
               Décrivez votre activité et vos priorités (publicité, réponses
               clients, rendez-vous, suivi commercial). Nous vous montrons un
               parcours adapté — sans engagement.
@@ -109,11 +109,11 @@ export function DemoRequest({ locale }: DemoRequestProps) {
           </div>
 
           {/* Formulaire */}
-          <div className="rounded-3xl border border-white/10 bg-white/[0.04] p-6 shadow-2xl sm:p-8">
+          <div className="vxp-form-card vxp-form-card--on-blue p-6 sm:p-8">
             {!sent ? (
               <>
                 <div className="mb-8">
-                  <p className="text-sm font-semibold uppercase tracking-[0.2em] text-brand-300">
+                  <p className="text-sm font-semibold uppercase tracking-[0.2em] text-[#0026FC]">
                     VOXO AI
                   </p>
 
@@ -121,7 +121,7 @@ export function DemoRequest({ locale }: DemoRequestProps) {
                     Réserver ma démo gratuite
                   </h2>
 
-                  <p className="mt-3 text-gray-400">
+                  <p className="mt-3 text-[#5B6585]">
                     Indiquez vos priorités (publicité, messages, appels, devis,
                     CRM). Nous vous recontactons {recontactDelay} pour fixer le
                     créneau.
@@ -162,7 +162,7 @@ export function DemoRequest({ locale }: DemoRequestProps) {
                   <div>
                     <label
                       htmlFor="sector"
-                      className="mb-2 block text-sm font-medium text-gray-300"
+                      className="vxp-label mb-2 block"
                     >
                       Secteur d&apos;activité
                     </label>
@@ -172,7 +172,7 @@ export function DemoRequest({ locale }: DemoRequestProps) {
                       name="sector"
                       required
                       defaultValue=""
-                      className="w-full rounded-xl border border-white/10 bg-[#0b111d] px-4 py-3.5 text-white outline-none transition focus:border-blue-500"
+                      className="vxp-input"
                     >
                       <option value="" disabled>
                         Sélectionnez votre secteur
@@ -188,7 +188,7 @@ export function DemoRequest({ locale }: DemoRequestProps) {
                   <div>
                     <label
                       htmlFor="message"
-                      className="mb-2 block text-sm font-medium text-gray-300"
+                      className="vxp-label mb-2 block"
                     >
                       Que souhaitez-vous automatiser ?
                     </label>
@@ -198,12 +198,12 @@ export function DemoRequest({ locale }: DemoRequestProps) {
                       name="message"
                       rows={5}
                       placeholder="Ex : répondre aux appels, prendre des rendez-vous, répondre aux questions des clients..."
-                      className="w-full resize-none rounded-xl border border-white/10 bg-[#0b111d] px-4 py-3.5 text-white outline-none transition placeholder:text-gray-600 focus:border-blue-500"
+                      className="vxp-input resize-none"
                     />
                   </div>
 
                   {error && (
-                    <div className="rounded-xl border border-red-500/20 bg-red-500/10 px-4 py-3 text-sm text-red-400">
+                    <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
                       {error}
                     </div>
                   )}
@@ -211,21 +211,21 @@ export function DemoRequest({ locale }: DemoRequestProps) {
                   <button
                     type="submit"
                     disabled={loading}
-                    className="w-full rounded-xl bg-gradient-to-r from-blue-600 to-blue-400 px-6 py-4 text-base font-bold text-white transition hover:scale-[1.01] hover:shadow-[0_0_40px_rgba(59,130,246,0.25)] disabled:cursor-not-allowed disabled:opacity-60"
+                    className="vxp-submit"
                   >
                     {loading
                       ? "Envoi en cours..."
                       : "Demander ma démo gratuite"}
                   </button>
 
-                  <p className="text-center text-xs text-gray-500">
+                  <p className="text-center text-xs text-[#5B6585]">
                     Démonstration gratuite • Sans engagement
                   </p>
                 </form>
               </>
             ) : (
               <div className="flex min-h-[520px] flex-col items-center justify-center text-center">
-                <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-emerald-500/10 text-3xl text-emerald-400">
+                <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-emerald-50 text-3xl text-emerald-600">
                   ✓
                 </div>
 
@@ -233,7 +233,7 @@ export function DemoRequest({ locale }: DemoRequestProps) {
                   Demande reçue !
                 </h2>
 
-                <p className="mt-4 max-w-md text-lg leading-8 text-gray-400">
+                <p className="mt-4 max-w-md text-lg leading-8 text-[#5B6585]">
                   Merci. Votre demande a bien été enregistrée. L&apos;équipe
                   VOXO AI vous contactera pour organiser votre démonstration
                   personnalisée en direct.
@@ -262,7 +262,7 @@ function Field({
     <div>
       <label
         htmlFor={name}
-        className="mb-2 block text-sm font-medium text-gray-300"
+        className="vxp-label mb-2 block"
       >
         {label}
       </label>
@@ -273,7 +273,7 @@ function Field({
         type={type}
         required
         placeholder={placeholder}
-        className="w-full rounded-xl border border-white/10 bg-[#0b111d] px-4 py-3.5 text-white outline-none transition placeholder:text-gray-600 focus:border-blue-500"
+        className="vxp-input"
       />
     </div>
   );
@@ -290,7 +290,7 @@ function Feature({
 }) {
   return (
     <div className="flex gap-4">
-      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-blue-500/20 bg-blue-500/10 text-sm font-bold text-blue-400">
+      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-white text-sm font-bold text-[#0026FC] shadow-[0_5px_0_#8FAAF0]">
         {number}
       </div>
 
@@ -299,7 +299,7 @@ function Feature({
           {title}
         </h3>
 
-        <p className="mt-1 leading-6 text-gray-500">
+        <p className="mt-1 leading-6 text-white/80">
           {text}
         </p>
       </div>
