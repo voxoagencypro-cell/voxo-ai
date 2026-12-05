@@ -19,6 +19,15 @@ const SERVICE_BARE_SUFFIXES = [
   "/acquisition-publicite",
   "/crm-automatisation",
   "/consulting-ia",
+  // Pages secteurs v2
+  "/receptionniste-ia",
+  "/receptionniste-ia-geneve",
+  "/ia-garage-automobile-geneve",
+  "/ia-immobilier-geneve",
+  "/ia-restaurant-geneve",
+  "/ia-salon-coiffure-geneve",
+  "/ia-institut-beaute-geneve",
+  "/ia-coach-sportif-geneve",
 ] as const;
 
 function isHomeBarePath(pathname: string): boolean {

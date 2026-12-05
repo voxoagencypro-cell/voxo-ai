@@ -248,7 +248,7 @@ export function ServicePageV2({
   );
 }
 
-function ServiceHeroTrust() {
+export function ServiceHeroTrust() {
   return (
     <div className="vxh-hero-trust">
       <span>✓ Gratuit</span>

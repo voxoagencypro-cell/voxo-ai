@@ -1,8 +1,6 @@
 import { notFound } from "next/navigation";
-import {
-  buildSectorMetadata,
-  SectorLandingPage,
-} from "@/components/sector-landing-page";
+import { buildSectorMetadata } from "@/components/sector-landing-page";
+import { SectorPageV2 } from "@/components/sector-v2/sector-page-v2";
 import { sectorLandings } from "@/lib/sector-landings";
 import { isLocale } from "@/lib/i18n";
 
@@ -18,5 +16,5 @@ export default async function Page({
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
 
-  return <SectorLandingPage locale={locale} config={config} />;
+  return <SectorPageV2 locale={locale} config={config} />;
 }

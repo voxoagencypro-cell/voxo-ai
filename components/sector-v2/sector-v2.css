@@ -1,0 +1,213 @@
+/* Pages secteurs v2 — complète home-v2.css et service-v2.css (préfixe vxsec-) */
+
+.vxsec-hero-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 920px;
+  margin: 56px auto 0;
+  text-align: center;
+}
+.vxsec-breadcrumb {
+  justify-content: center;
+}
+.vxsec-hero-center .vxs-hero-badge {
+  margin-top: 22px;
+}
+.vxsec-hero-h1 {
+  max-width: 900px;
+}
+.vxsec-hero-lead {
+  max-width: 640px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.vxsec-hero-trust .vxh-hero-trust {
+  justify-content: center;
+}
+
+/* Le problème + notre approche */
+.vxsec-problem {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 48px;
+  align-items: center;
+}
+.vxsec-problem-text .vxh-lead {
+  margin-top: 18px;
+}
+.vxsec-approach-card {
+  display: flex;
+  flex-direction: column;
+  padding: 34px;
+  border-radius: 30px;
+  color: #fff;
+  background: linear-gradient(150deg, #3cc4ff 0%, #0a5cff 48%, #0026fc 100%);
+  box-shadow: inset 0 4px 0 rgba(255, 255, 255, 0.3), 0 10px 0 #001a9e, 0 44px 54px -30px rgba(0, 8, 70, 0.6);
+}
+.vxsec-approach-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.2);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+}
+.vxsec-approach-icon svg {
+  display: block;
+}
+.vxsec-approach-eyebrow {
+  margin-top: 22px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: rgba(255, 255, 255, 0.85);
+}
+.vxsec-approach-text {
+  margin: 10px 0 0;
+  font-size: 17px;
+  line-height: 1.6;
+  color: #fff;
+}
+
+/* Ce que nous mettons en place */
+.vxsec-specifics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+  margin-top: 52px;
+}
+.vxsec-specific-card {
+  display: flex;
+  flex-direction: column;
+  padding: 30px;
+  border-radius: 30px;
+  background: #fff;
+  box-shadow: inset 0 0 0 1.5px var(--vxh-line, #e3e8f2), 0 12px 0 #dce6ff, 0 40px 60px -36px rgba(0, 8, 70, 0.4);
+}
+.vxsec-specific-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 20px;
+  background: linear-gradient(150deg, #3cc4ff 0%, #0a5cff 48%, #0026fc 100%);
+  box-shadow: inset 0 4px 0 rgba(255, 255, 255, 0.35), 0 7px 0 #001a9e, 0 26px 30px -16px rgba(0, 8, 70, 0.55);
+}
+.vxsec-specific-icon svg {
+  display: block;
+}
+.vxsec-specific-num {
+  margin-top: 22px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #0026fc;
+}
+.vxsec-specific-card p {
+  margin: 6px 0 0;
+  font-size: 16.5px;
+  font-weight: 600;
+  line-height: 1.55;
+  color: #0b1440;
+}
+
+/* Exemples concrets */
+.vxsec-examples-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+  margin-top: 48px;
+}
+.vxsec-example-card {
+  padding: 26px;
+  border-radius: 26px;
+  background: #f6f8fe;
+  box-shadow: inset 0 0 0 1.5px var(--vxh-line, #e3e8f2);
+}
+.vxsec-example-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #eef2ff;
+  color: #0026fc;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+.vxsec-example-label svg {
+  display: block;
+}
+.vxsec-example-card p {
+  margin: 14px 0 0;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #0b1440;
+}
+.vxsec-tools-note {
+  margin: 28px 0 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #5b6585;
+}
+
+/* Les piliers : 4 cartes sur une ligne en desktop */
+.vxsec-services-grid {
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+}
+
+/* Autres secteurs */
+.vxsec-sector-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 36px;
+}
+.vxsec-sector-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 50px;
+  padding: 0 20px;
+  border-radius: 999px;
+  background: #fff;
+  color: #0b1440;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: inset 0 0 0 1.5px var(--vxh-line, #e3e8f2), 0 5px 0 #dce6ff;
+  transition: transform 0.2s;
+}
+.vxsec-sector-chip:hover {
+  transform: translateY(-3px);
+  color: #0026fc;
+}
+.vxsec-sector-chip svg {
+  display: block;
+}
+
+@media (max-width: 980px) {
+  .vxsec-problem {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
+@media (max-width: 760px) {
+  .vxsec-hero-center {
+    margin-top: 40px;
+  }
+  .vxsec-approach-card,
+  .vxsec-specific-card {
+    padding: 24px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vxsec-sector-chip {
+    transition: none;
+  }
+}
